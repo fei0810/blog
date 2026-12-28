@@ -11,37 +11,25 @@
   <link rel="icon" href="/blog/favicon.ico">
   <link rel="alternate" type="application/atom+xml" title="熊言熊语" href="/blog/atom.xml">
   <link rel="stylesheet" href="/blog/katex/katex.min.css">
-  <link rel="stylesheet" href="/blog/site.min.17e0857b8f78bf371e26d8abb9860590b42bd94ecf2fb34d6edc02a08511cd0e.css">
+  <link rel="stylesheet" href="/blog/brand/reading.css">
+  <link rel="stylesheet" href="/blog/site.min.0a4d60bbae2b65575ff3b68786b83933794285ea5122ccca286c597c689ae3ce.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳至正文</a>
-<div class="paper">
-  <header>
-    <div class="intro">
-      <div>
-        <a class="brand" href="/blog/">熊言熊语</a>
-        <p>很高兴和你相遇<br>这里正在记录我的所思所学<br>订阅<a href="https://newsletter.kaopubear.top/" rel="noopener" target="_blank">免费邮件通讯</a>接收最新内容</p>
-      </div>
-      <div class="social">
-        <a href="https://t.me/kaopubear" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M21.74 3.34 18.6 20.1c-.23 1.1-.92 1.35-1.86.84l-5.16-3.75-2.49 2.4c-.27.27-.5.5-1.04.5l.38-5.28 9.61-8.66c.42-.37-.1-.58-.65-.24L5.52 13.38.42 11.8c-1.11-.36-1.12-1.11.23-1.65L20.05 2.7c.9-.34 1.89.21 1.69.64Z"/></svg></a>
-        <a href="/blog/atom.xml" aria-label="订阅 Atom" title="订阅 Atom"><svg width="18" height="18" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="19" r="2.3"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></a>
-      </div>
-    </div>
-    <div class="bar">
-      <nav aria-label="主导航">
-        <a href="/blog/">首页</a>
-        <a href="/blog/notes/">随记</a>
-        <a href="/blog/archives/">归档</a>
-        <a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a>
-      </nav>
-      <form role="search" action="/blog/search/" method="get">
-        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
-        <input name="q" type="search" aria-label="搜索文章" placeholder="搜索文章" maxlength="100">
-      </form>
-    </div>
-  </header>
-  <main id="main">
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="signature" href="https://kaopubear.top/" aria-label="思考问题的熊，个人主页">思考问题的熊</a>
+    <nav aria-label="主导航">
+      <a href="/blog/" aria-current="location">博客</a>
+      <a href="/blog/notes/">随记</a>
+      <a href="/blog/archives/">归档</a>
+      <a href="/blog/search/">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="paper">
 <article class="entry">
+  <a class="article-home" href="/blog/">熊言熊语</a>
   <h1>variant分析阶段小结3-对变异进行注释</h1>
   <div class="dateline"><time>2017-12-12</time>　4085 字　约 20 分钟阅读</div>
   <div class="prose"><h2 id="variant-annotation">variant annotation</h2>
@@ -562,11 +550,13 @@ gff3	Score=26;Name=(CAATAC)n	Chr1	574725	574725	A	G	hom	36.4154	2
   
 </article>
 </main>
-  <footer>
-    <div><a href="/blog/archives/">归档</a><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
-    <p>© 思考问题的熊 · 熊言熊语</p>
-  </footer>
-</div>
+<footer class="paper">
+  <div class="footer-top"><a class="footer-brand" href="/blog/">熊言熊语</a>
+    <div><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
+  </div>
+  <div class="elsewhere"><a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a><a href="https://t.me/kaopubear" rel="noopener" target="_blank">Telegram</a></div>
+  <p>© 思考问题的熊</p>
+</footer>
 <a class="top" aria-label="回到顶部" href="#top"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 10 4l7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
 <script>const back=document.querySelector('.top');function showTop(){back.classList.toggle('visible',scrollY>450)}showTop();addEventListener('scroll', showTop, {passive:true});</script>
 </body>

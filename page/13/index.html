@@ -10,126 +10,191 @@
   <link rel="icon" href="/blog/favicon.ico">
   <link rel="alternate" type="application/atom+xml" title="熊言熊语" href="/blog/atom.xml">
   
-  <link rel="stylesheet" href="/blog/site.min.17e0857b8f78bf371e26d8abb9860590b42bd94ecf2fb34d6edc02a08511cd0e.css">
+  <link rel="stylesheet" href="/blog/brand/reading.css">
+  <link rel="stylesheet" href="/blog/site.min.0a4d60bbae2b65575ff3b68786b83933794285ea5122ccca286c597c689ae3ce.css">
 	<meta name="generator" content="Hugo 0.173.2">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳至正文</a>
-<div class="paper">
-  <header>
-    <div class="intro">
-      <div>
-        <a class="brand" href="/blog/">熊言熊语</a>
-        <p>很高兴和你相遇<br>这里正在记录我的所思所学<br>订阅<a href="https://newsletter.kaopubear.top/" rel="noopener" target="_blank">免费邮件通讯</a>接收最新内容</p>
-      </div>
-      <div class="social">
-        <a href="https://t.me/kaopubear" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M21.74 3.34 18.6 20.1c-.23 1.1-.92 1.35-1.86.84l-5.16-3.75-2.49 2.4c-.27.27-.5.5-1.04.5l.38-5.28 9.61-8.66c.42-.37-.1-.58-.65-.24L5.52 13.38.42 11.8c-1.11-.36-1.12-1.11.23-1.65L20.05 2.7c.9-.34 1.89.21 1.69.64Z"/></svg></a>
-        <a href="/blog/atom.xml" aria-label="订阅 Atom" title="订阅 Atom"><svg width="18" height="18" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="19" r="2.3"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></a>
-      </div>
-    </div>
-    <div class="bar">
-      <nav aria-label="主导航">
-        <a href="/blog/" aria-current="page">首页</a>
-        <a href="/blog/notes/">随记</a>
-        <a href="/blog/archives/">归档</a>
-        <a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a>
-      </nav>
-      <form role="search" action="/blog/search/" method="get">
-        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
-        <input name="q" type="search" aria-label="搜索文章" placeholder="搜索文章" maxlength="100">
-      </form>
-    </div>
-  </header>
-  <main id="main">
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="signature" href="https://kaopubear.top/" aria-label="思考问题的熊，个人主页">思考问题的熊</a>
+    <nav aria-label="主导航">
+      <a href="/blog/" aria-current="page">博客</a>
+      <a href="/blog/notes/">随记</a>
+      <a href="/blog/archives/">归档</a>
+      <a href="/blog/search/">搜索</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="paper">
   
+  
+  <div class="section-rule"><h2>文章 · 第 13 页</h2><a href="https://newsletter.kaopubear.top/">订阅邮件通讯</a></div>
   <article class="summary">
-  <h2><a href="/blog/2019-06-03-uniq-big-file/">大文本另类去重多种解法</a></h2>
-  <div class="abstract"><p>今天分析数据的时候刚好碰到一个小问题，因为本身文件较大一开始想不出比较好的解决方法，睡个午觉醒来突然有了灵感，自认为目前解决的还算巧妙。</p></div>
-  <div class="meta"><div class="terms">
+  <div class="meta"><time datetime="2019-06-03">2019.06.03</time><div class="terms">
   <a href="/blog/UrqlObNL0t/">R</a><a href="/blog/v0Xcy0jQaT/">linux</a><a href="/blog/rOdXXBPjM4/">Python</a>
 </div>
-<span>1855 字　<time>2019-06-03</time></span></div>
+</div>
+  <h2><a href="/blog/2019-06-03-uniq-big-file/">大文本另类去重多种解法</a></h2>
+  
+  
+    
+    
+    
+      
+  
+  <p class="abstract">今天分析数据的时候刚好碰到一个小问题，因为本身文件较大一开始想不出比较好的解决方法，睡个午觉醒来突然有了灵感，自认为目前解决的还算巧妙。</p>
 </article>
 <article class="summary">
-  <h2><a href="/blog/2019-05-24-searchbiocinr/">如何快速找到自己需要的 R 包</a></h2>
-  <div class="abstract"><p>Bioconductor 的存在让只用 R 语言完成 (90% 的） 生物信息分析成为了一种可能，也在很大程度上推动了 R 在生物信息领域的应用和发展。目前 Bioconductor 配合 R 3.6 使用升级到了 3.9 版本。一共有 R 包 1741 个。学习生物信息和 R 语言，它是非常好的资源。</p></div>
-  <div class="meta"><div class="terms">
+  <div class="meta"><time datetime="2019-05-24">2019.05.24</time><div class="terms">
   <a href="/blog/UrqlObNL0t/">R</a>
 </div>
-<span>1501 字　<time>2019-05-24</time></span></div>
+</div>
+  <h2><a href="/blog/2019-05-24-searchbiocinr/">如何快速找到自己需要的 R 包</a></h2>
+  
+  
+    
+    
+    
+      
+  
+  <p class="abstract">Bioconductor 的存在让只用 R 语言完成 (90% 的） 生物信息分析成为了一种可能，也在很大程度上推动了 R 在生物信息领域的应用和发展。目前 Bioconductor 配合 R 3.6 使用升级到了 3.9 …</p>
 </article>
 <article class="summary">
-  <h2><a href="/blog/2019-05-19-searchtips4you/">给你的高效搜索小技巧</a></h2>
-  <div class="abstract"><p>本文提到的内容多余绝大多数人来说是没有必要的，因为你可以能一天也不会有几次搜索，但是对于一个如我这般常年「面向搜索编程」的人来说。一天搜索 30 次，每次节约 10 秒，就是 5 分钟，一年就是 30 个小时。</p></div>
-  <div class="meta"><div class="terms">
+  <div class="meta"><time datetime="2019-05-19">2019.05.19</time><div class="terms">
   <a href="/blog/2mze5gMZQM/">效率</a><a href="/blog/l9yyfXVUxu/">google</a>
 </div>
-<span>469 字　<time>2019-05-19</time></span></div>
+</div>
+  <h2><a href="/blog/2019-05-19-searchtips4you/">给你的高效搜索小技巧</a></h2>
+  
+  
+    
+    
+    
+      
+  
+  <p class="abstract">本文提到的内容多余绝大多数人来说是没有必要的，因为你可以能一天也不会有几次搜索，但是对于一个如我这般常年「面向搜索编程」的人来说。一天搜索 30 次，每次节约 10 秒，就是 5 分钟，一年就是 30 个小时。</p>
 </article>
 <article class="summary">
-  <h2><a href="/blog/2019-05-17-linuxparallelbasic/">小议 linux 并行方法</a></h2>
-  <div class="abstract"><p>─=≡Σ(((つ •̀ω•́) つ 车速飚起来，坐稳扶好</p></div>
-  <div class="meta"><div class="terms">
+  <div class="meta"><time datetime="2019-05-17">2019.05.17</time><div class="terms">
   <a href="/blog/v0Xcy0jQaT/">linux</a>
 </div>
-<span>3007 字　<time>2019-05-17</time></span></div>
+</div>
+  <h2><a href="/blog/2019-05-17-linuxparallelbasic/">小议 linux 并行方法</a></h2>
+  
+  
+    
+    
+    
+      
+  
+  <p class="abstract">─=≡Σ(((つ •̀ω•́) つ 车速飚起来，坐稳扶好</p>
 </article>
 <article class="summary">
-  <h2><a href="/blog/2019-05-07-stringtiegenetpm/">解决 Stringtie 基因重复定量的意外收获</a></h2>
-  <div class="abstract"><p>Bioinformatics was like a box of chocolates. You never konw what you&#39;re gonna get ——阿飞正传</p></div>
-  <div class="meta"><div class="terms">
+  <div class="meta"><time datetime="2019-05-07">2019.05.07</time><div class="terms">
   <a href="/blog/p7M9e5leM/">RNA-seq</a>
 </div>
-<span>4508 字　<time>2019-05-07</time></span></div>
+</div>
+  <h2><a href="/blog/2019-05-07-stringtiegenetpm/">解决 Stringtie 基因重复定量的意外收获</a></h2>
+  
+  
+    
+    
+    
+      
+  
+  <p class="abstract">Bioinformatics was like a box of chocolates. You never konw what you&#39;re gonna get ——阿飞正传</p>
 </article>
 <article class="summary">
-  <h2><a href="/blog/2019-05-03-keyquestion/">「关键提问」读书笔记</a></h2>
-  <div class="abstract"><p>基本信息</p><p>原作名：Wait, What?: And Life&#39;s Other Essential Questions</p><p>作者：詹姆斯 ·E. 瑞安 (James E. Ryan)</p><p>页数：177</p><p>整理：思考问题的熊</p></div>
-  <div class="meta"><div class="terms">
+  <div class="meta"><time datetime="2019-05-03">2019.05.03</time><div class="terms">
   <a href="/blog/SoFzwZsYls/">读书</a>
 </div>
-<span>1790 字　<time>2019-05-03</time></span></div>
+</div>
+  <h2><a href="/blog/2019-05-03-keyquestion/">「关键提问」读书笔记</a></h2>
+  
+  
+    
+    
+    
+      
+    
+      
+  
+  <p class="abstract">原作名：Wait, What?: And Life&#39;s Other Essential Questions</p>
 </article>
 <article class="summary">
-  <h2><a href="/blog/2019-04-19-weeklypaper/">每周文献-190419-植物单细胞BAM重比对以及假基因研究</a></h2>
-  <div class="abstract"><p>A Single-Cell RNA Sequencing Profiles the Developmental Landscape of Arabidopsis Root</p></div>
-  <div class="meta"><div class="terms">
+  <div class="meta"><time datetime="2019-04-19">2019.04.19</time><div class="terms">
   <a href="/blog/EqrCpMmApu/">文献</a>
 </div>
-<span>1891 字　<time>2019-04-19</time></span></div>
+</div>
+  <h2><a href="/blog/2019-04-19-weeklypaper/">每周文献-190419-植物单细胞BAM重比对以及假基因研究</a></h2>
+  
+  
+    
+    
+    
+      
+  
+  <p class="abstract">A Single-Cell RNA Sequencing Profiles the Developmental Landscape of Arabidopsis Root</p>
 </article>
 <article class="summary">
-  <h2><a href="/blog/2019-04-18-weneedgoodquestion/">数据分析需要更好的问题</a></h2>
-  <div class="abstract"><p>设计思维和更好的问题</p><p>这篇文章的主要内容来自 Roger Peng 最近的一篇博客 Tukey, Design Thinking, and Better Questions。读了之后有些启发便做简单记录。</p></div>
-  <div class="meta"><div class="terms">
+  <div class="meta"><time datetime="2019-04-18">2019.04.18</time><div class="terms">
   <a href="/blog/bPxOfgU9YC/">数据科学</a>
 </div>
-<span>917 字　<time>2019-04-18</time></span></div>
+</div>
+  <h2><a href="/blog/2019-04-18-weneedgoodquestion/">数据分析需要更好的问题</a></h2>
+  
+  
+    
+    
+    
+      
+    
+      
+  
+  <p class="abstract">这篇文章的主要内容来自 Roger Peng 最近的一篇博客 Tukey, Design Thinking, and Better Questions。读了之后有些启发便做简单记录。</p>
 </article>
 <article class="summary">
-  <h2><a href="/blog/2019-04-11-weeklypaper/">每周文献-190411-lncRNA功能exRNA分析以及DNA甲基化</a></h2>
-  <div class="abstract"><p>Antisense lncRNA Transcription Mediates DNA Demethylation to Drive Stochastic Protocadherin α Promoter Choice</p><p>DOI(url): https://doi.org/10.1016/j.cell.2019.03.008</p><p>发表日期：4 April 2019</p><p>关键点</p><p>反义 lncRNA 转录可以影响 DNA 甲基化，进而改变染色体结构促进增强子与启动子结合，调控基因表达。</p></div>
-  <div class="meta"><div class="terms">
+  <div class="meta"><time datetime="2019-04-11">2019.04.11</time><div class="terms">
   <a href="/blog/EqrCpMmApu/">文献</a>
 </div>
-<span>2430 字　<time>2019-04-11</time></span></div>
+</div>
+  <h2><a href="/blog/2019-04-11-weeklypaper/">每周文献-190411-lncRNA功能exRNA分析以及DNA甲基化</a></h2>
+  
+  
+    
+    
+    
+      
+  
+  <p class="abstract">Antisense lncRNA Transcription Mediates DNA Demethylation to Drive Stochastic Protocadherin α Promoter Choice</p>
 </article>
 <article class="summary">
-  <h2><a href="/blog/2019-04-06-debug-shiny-basic/">关于 Shiny 调试你应该知道的</a></h2>
-  <div class="abstract"><p>Finding your bug is a process of confirming the many things that you believe are true — until you find one which is not true.</p><p>—Norm Matloff</p></div>
-  <div class="meta"><div class="terms">
+  <div class="meta"><time datetime="2019-04-06">2019.04.06</time><div class="terms">
   <a href="/blog/UrqlObNL0t/">R</a><a href="/blog/nVbnso_EhL/">shiny</a><a href="/blog/woFrWMXtsS/">debug</a>
 </div>
-<span>3258 字　<time>2019-04-06</time></span></div>
+</div>
+  <h2><a href="/blog/2019-04-06-debug-shiny-basic/">关于 Shiny 调试你应该知道的</a></h2>
+  
+  
+    
+    
+    
+      
+  
+  <p class="abstract">Finding your bug is a process of confirming the many things that you believe are true — until you find one which …</p>
 </article>
 
   <div class="pager"><a href="/blog/page/12/">上一页</a><span>13 / 27</span><a href="/blog/page/14/">下一页</a></div>
 </main>
-  <footer>
-    <div><a href="/blog/archives/">归档</a><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
-    <p>© 思考问题的熊 · 熊言熊语</p>
-  </footer>
-</div>
+<footer class="paper">
+  <div class="footer-top"><a class="footer-brand" href="/blog/">熊言熊语</a>
+    <div><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
+  </div>
+  <div class="elsewhere"><a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a><a href="https://t.me/kaopubear" rel="noopener" target="_blank">Telegram</a></div>
+  <p>© 思考问题的熊</p>
+</footer>
 <a class="top" aria-label="回到顶部" href="#top"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 10 4l7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
 <script>const back=document.querySelector('.top');function showTop(){back.classList.toggle('visible',scrollY>450)}showTop();addEventListener('scroll', showTop, {passive:true});</script>
 </body>

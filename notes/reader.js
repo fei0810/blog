@@ -6,6 +6,12 @@
     message = document.getElementById("note-state"),
     more = document.getElementById("notes-more");
   const all = document.getElementById("all-notes");
+  const sort = new URLSearchParams(location.search).get("sort") === "updated" ? "updated" : "published";
+  const sorting = document.getElementById("note-sort");
+  if (selection === null && sorting) {
+    sorting.hidden = false;
+    sorting.querySelector('[data-mode="' + sort + '"]').setAttribute("aria-current", "page");
+  } else if (sort === "updated") all.href = "?sort=updated";
   const dates = new Intl.DateTimeFormat("zh-CN", {
     timeZone: "Asia/Shanghai",
     year: "numeric",
@@ -26,12 +32,22 @@
     const card = document.createElement("article");
     card.className = "note";
     const link = add(card, "a");
-    link.href = "?note=" + encodeURIComponent(entry.id);
+    link.href = "?note=" + encodeURIComponent(entry.id) + (sort === "updated" ? "&sort=updated" : "");
     link.title = "这条随记的链接";
     const time = add(link, "time", dates.format(entry.published));
     time.dateTime = new Date(entry.published).toISOString();
-    if (entry.updated !== entry.published) add(card, "small", "已编辑");
-    if (entry.text) add(card, "p", entry.text, "note-body");
+    if (entry.updated !== entry.published) {
+      const edit = add(card, "small", "更新于 " + dates.format(entry.updated));
+      edit.className = "note-updated";
+    }
+    if (entry.history && window.noteStory)
+      window.noteStory.render(
+        card,
+        entry,
+        new URL("/public/picture/" + entry.id + "/", endpoint).href,
+        selection === null,
+      );
+    else if (entry.text) add(card, "p", entry.text, "note-body");
     if (entry.url || entry.summary) {
       const ref = add(card, "div", "", "note-reference");
       if (entry.url) {
@@ -53,10 +69,12 @@
   let next = null,
     generation = 0;
   all.hidden = selection === null;
+  if (selection !== null) document.getElementById("notebook").classList.add("single-note");
   async function load(append = false) {
     const n = ++generation;
     const url = new URL(endpoint);
     if (selection !== null) url.searchParams.set("id", selection);
+    if (selection === null && sort === "updated") url.searchParams.set("sort", sort);
     if (append && next) url.searchParams.set("before", next);
     if (!append) {
       list.replaceChildren();
@@ -82,10 +100,17 @@
       if (!res.ok) throw Error();
       const data = await res.json();
       if (n !== generation) return;
-      list.append(...data.items.map(article));
+      const seen = new Set([...list.children].map((c) => c.dataset.slug));
+      for (const item of data.items) {
+        if (seen.has(item.id)) continue;
+        const card = article(item);
+        card.dataset.slug = item.id;
+        list.append(card);
+        seen.add(item.id);
+      }
       next = data.next;
       message.textContent = list.childElementCount ? "" : "还没有公开的随记。";
-      more.textContent = "更早的随记";
+      more.textContent = sort === "updated" ? "查看更多更新" : "更早的随记";
       more.hidden = !next;
     } catch {
       if (n !== generation) return;
