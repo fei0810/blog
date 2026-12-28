@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>如何快速找到自己需要的 R 包 | 熊言熊语</title>
+  <meta name="description" content="Bioconductor 的存在让只用 R 语言完成 (90% 的） 生物信息分析成为了一种可能，也在很大程度上推动了 R 在生物信息领域的应用和发展。目前 Bioconductor 配合 R 3.6 使用升级到了 3.9 版本。一共有 R 包 1741 个。学习生物信息和 R 语言，它是非常好的资源。">
+  
+  <link rel="canonical" href="https://kaopubear.top/blog/2019-05-24-searchbiocinr/">
+  <link rel="icon" href="/blog/favicon.ico">
+  <link rel="alternate" type="application/atom+xml" title="熊言熊语" href="/blog/atom.xml">
+  <link rel="stylesheet" href="/blog/katex/katex.min.css">
+  <link rel="stylesheet" href="/blog/site.min.b3f40788bf169fa1b0b2aa28f0568ce6f619e076fd31ade64c56c0f7dad5b041.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<div class="paper">
+  <header>
+    <div class="intro">
+      <div>
+        <a class="brand" href="/blog/">熊言熊语</a>
+        <p>很高兴和你相遇<br>这里正在记录我的所思所学<br>订阅<a href="https://newsletter.kaopubear.top/" rel="noopener" target="_blank">免费邮件通讯</a>接收最新内容</p>
+      </div>
+      <div class="social">
+        <a href="https://t.me/kaopubear" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M21.74 3.34 18.6 20.1c-.23 1.1-.92 1.35-1.86.84l-5.16-3.75-2.49 2.4c-.27.27-.5.5-1.04.5l.38-5.28 9.61-8.66c.42-.37-.1-.58-.65-.24L5.52 13.38.42 11.8c-1.11-.36-1.12-1.11.23-1.65L20.05 2.7c.9-.34 1.89.21 1.69.64Z"/></svg></a>
+        <a href="/blog/atom.xml" aria-label="订阅 Atom" title="订阅 Atom"><svg width="18" height="18" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="19" r="2.3"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></a>
+      </div>
+    </div>
+    <div class="bar">
+      <nav aria-label="主导航">
+        <a href="/blog/">首页</a>
+        <a href="/blog/archives/">归档</a>
+        <a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a>
+      </nav>
+      <form role="search" action="/blog/search/" method="get">
+        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+        <input name="q" type="search" aria-label="搜索文章" placeholder="搜索文章" maxlength="100">
+      </form>
+    </div>
+  </header>
+  <main id="main">
+<article class="entry">
+  <h1>如何快速找到自己需要的 R 包</h1>
+  <div class="dateline"><time>2019-05-24</time>　1501 字　约 6 分钟阅读</div>
+  <div class="prose"><p>Bioconductor 的存在让只用 R 语言完成 (90% 的） 生物信息分析成为了一种可能，也在很大程度上推动了 R 在生物信息领域的应用和发展。目前 Bioconductor 配合 R 3.6 使用升级到了 3.9 版本。一共有 R 包 1741 个。学习生物信息和 R 语言，它是非常好的资源。</p>
+<p>平常偶尔会有人问到我这样的问题：我目前正在做某某分析，你知道有什么 R 包可以用么？如果是不熟的人而且他做的分析我也不熟悉，一般我的回答直接就是不知道；如果是好朋友那我就得顺手帮他快速的找到想要的 Bioconductor R 包。看完今天的文章，这个操作对你来说以后也没有什么难度。</p>
+<p>几步操作，快准狠，找到自己要想的 Bioconductor 工具。</p>
+<h2 id="入门玩家">入门玩家</h2>
+<p>在 Bing，Google 等搜索引擎搜索 <code>Bioconductor + 关键词</code>。如果稍微进阶一步，你可能会配合上一些简单的搜索语法，比如指定在它的官方网站搜索，甚至指定搜索一些文件类型。这不是本文的重点，暂时就不展开了。</p>
+<h2 id="普通玩家">普通玩家</h2>
+<p>如果你已经使用过一些 Bioconductor 包，那么肯定或多或少浏览过某一个具体 R 包的主页。你会发现在官网的上方有一个搜索框，只要在里面搜索自己能想到的关键词就会在整个网站内进行检索。不过由于索引内容的问题，你搜出来的链接一是不一定可以打的开，二是打开了不一定有你关心的东西。</p>
+<p>这时候，你需要了解 Bioconductor 内一个特有的「分类器」<a href="https://bioconductor.org/packages/release/BiocViews.html">biocViews</a>
+ 。</p>
+<p>biocViews 对所有的 R 包按照四个维度进行了分类：</p>
+<ul>
+<li>Software (1741)</li>
+<li>AnnotationData (948)</li>
+<li>ExperimentData (371)</li>
+<li>Workflow (27)</li>
+</ul>
+<p>其中每一个大类下面都有第二级或者第三极分类，如下为部分截图。每一个 R 包会根据自己的功能被打上若干个标签。</p>
+<a class="image-link" href="/blog/2019-05-24-searchbiocinr/20190605233912.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2019-05-24-searchbiocinr/20190605233912.png" width="358" height="368" alt="" loading="lazy" decoding="async"></a><p>在这个页面，你就可以放心的根据自己需求的关键词进行检索了，因为是开发者给 R 包定义标签，所以找起来非常准确。而且这个页面的搜索框会根据你输入的内容进行自动提示，帮你找到自己关心的关键词。在搜索结果页，你可以看到最基本的 R 包信息。</p>
+<a class="image-link" href="/blog/2019-05-24-searchbiocinr/20190605233946.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2019-05-24-searchbiocinr/20190605233946.png" width="784" height="429" alt="" loading="lazy" decoding="async"></a><h2 id="进阶玩家">进阶玩家</h2>
+<p>如果不甘心止步于普通玩家，现在有了一个进阶的机会。终于有一个 Bioconductor 的 R 包对 Bioconductor 自己动手了。</p>
+<p>接下来要介绍的这个 Bioconductor R 包叫做 <code>BiocPkgTools</code>。简单的说，它其实是对所有的 Bioconductor R 进行了一次文本挖掘和整理。通过几个函数可以让我们快速的获得所有包的 metadata, 被下载情况和依赖关系等等，而所有的数据都会通过 tidy data 的形式呈现方便我们进一步操作。你可以通过 [主页](https://bioconductor.org/packages/BiocPkgTools](https://bioconductor.org/packages/BiocPkgTools) 进行深入了解，这里只介绍几个和文章相关的功能。</p>
+<h3 id="更易用的搜索">更易用的搜索</h3>
+<p>作者提取了所有的 biocViews 标签，制作了一个可以交互的可视化气泡图。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-R" data-lang="R"><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># if (!requireNamespace(&#34;BiocManager&#34;, quietly = TRUE))</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#   install.packages(&#34;BiocManager&#34;)</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># BiocManager::install(&#34;BiocPkgTools&#34;)</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#06287e">library</span>(BiocPkgTools)
+</span></span><span style="display:flex"><span><span style="color:#06287e">biocExplore</span>()
+</span></span></code></pre></div><p>如下图所示，首先在 filter 中进行筛选，然后就会出现带有相关标签的 R 包，颜色的大小表示了下载的相对次数或者说受欢迎程度。</p>
+<a class="image-link" href="/blog/2019-05-24-searchbiocinr/20190605234201.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2019-05-24-searchbiocinr/20190605234201.png" width="624" height="589" alt="" loading="lazy" decoding="async"></a><p>点击自己感兴趣的一个包，就可以看到更加具体的介绍。包括描述，最近下载次数和主页地址等信息。</p>
+<a class="image-link" href="/blog/2019-05-24-searchbiocinr/20190605234158.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2019-05-24-searchbiocinr/20190605234158.png" width="497" height="801" alt="" loading="lazy" decoding="async"></a><h3 id="元数据探索">元数据探索</h3>
+<p>每一个 R 包都会有一个描述文件，其中记录了关于这个包最基本的信息，如下图所示。</p>
+<a class="image-link" href="/blog/2019-05-24-searchbiocinr/20190605234200.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2019-05-24-searchbiocinr/20190605234200.png" width="922" height="671" alt="" loading="lazy" decoding="async"></a><a class="image-link" href="/blog/2019-05-24-searchbiocinr/20190605234159.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2019-05-24-searchbiocinr/20190605234159.png" width="919" height="661" alt="" loading="lazy" decoding="async"></a><p>因为这个文本是有固定字段可寻的，所以作者把所有的描述文件按照其内容进行整合后做成了一个 data.frame。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-R" data-lang="R"><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>bpi <span style="color:#666">&lt;-</span> <span style="color:#06287e">biocPkgList</span>()
+</span></span><span style="display:flex"><span><span style="color:#06287e">colnames</span>(bpi)
+</span></span></code></pre></div><pre tabindex="0"><code>&gt; colnames(bpi)
+ [1] &#34;Package&#34;                   &#34;Version&#34;
+ [3] &#34;Depends&#34;                   &#34;Suggests&#34;
+ [5] &#34;License&#34;                   &#34;MD5sum&#34;
+ [7] &#34;NeedsCompilation&#34;          &#34;Title&#34;
+ [9] &#34;Description&#34;               &#34;biocViews&#34;
+[11] &#34;Author&#34;                    &#34;Maintainer&#34;
+[13] &#34;git_url&#34;                   &#34;git_branch&#34;
+[15] &#34;git_last_commit&#34;           &#34;git_last_commit_date&#34;
+[17] &#34;Date/Publication&#34;          &#34;source.ver&#34;
+[19] &#34;win.binary.ver&#34;            &#34;mac.binary.el-capitan.ver&#34;
+[21] &#34;vignettes&#34;                 &#34;vignetteTitles&#34;
+[23] &#34;hasREADME&#34;                 &#34;hasNEWS&#34;
+[25] &#34;hasINSTALL&#34;                &#34;hasLICENSE&#34;
+[27] &#34;Rfiles&#34;                    &#34;Enhances&#34;
+[29] &#34;dependsOnMe&#34;               &#34;Imports&#34;
+[31] &#34;importsMe&#34;                 &#34;suggestsMe&#34;
+[33] &#34;LinkingTo&#34;                 &#34;Archs&#34;
+[35] &#34;VignetteBuilder&#34;           &#34;URL&#34;
+[37] &#34;SystemRequirements&#34;        &#34;BugReports&#34;
+[39] &#34;Video&#34;                     &#34;linksToMe&#34;
+[41] &#34;OS_type&#34;                   &#34;License_restricts_use&#34;
+[43] &#34;PackageStatus&#34;             &#34;License_is_FOSS&#34;
+[45] &#34;organism&#34;
+</code></pre><p>一旦变成了 data.frame 就可以进行各种操作了，比如看看那些包用到了 DESeq2。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-R" data-lang="R"><span style="display:flex"><span><span style="color:#06287e">library</span>(dplyr)
+</span></span><span style="display:flex"><span>bpi <span style="color:#666">%&gt;%</span>
+</span></span><span style="display:flex"><span>    <span style="color:#06287e">filter</span>(Package<span style="color:#666">==</span><span style="color:#4070a0">&#34;DESeq2&#34;</span>) <span style="color:#666">%&gt;%</span>
+</span></span><span style="display:flex"><span>    <span style="color:#06287e">pull</span>(dependsOnMe) <span style="color:#666">%&gt;%</span>
+</span></span><span style="display:flex"><span>    <span style="color:#06287e">unlist</span>()
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># [1] &#34;DChIPRep&#34; &#34;DEXSeq&#34;   &#34;FourCSeq&#34; &#34;rgsepd&#34;   &#34;TCC&#34;      &#34;XBSeq&#34;</span>
+</span></span></code></pre></div><p>查看一下感兴趣的包对应 URL 地址</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-R" data-lang="R"><span style="display:flex"><span>bpi <span style="color:#666">%&gt;%</span>
+</span></span><span style="display:flex"><span>    <span style="color:#06287e">filter</span>(Package<span style="color:#666">==</span><span style="color:#4070a0">&#34;DESeq2&#34;</span>) <span style="color:#666">%&gt;%</span>
+</span></span><span style="display:flex"><span>    <span style="color:#06287e">pull</span>(URL) <span style="color:#666">%&gt;%</span>
+</span></span><span style="display:flex"><span>    <span style="color:#06287e">unlist</span>()
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#[1] &#34;https://github.com/mikelove/DESeq2&#34;</span>
+</span></span></code></pre></div><h2 id="one-more-thing">One more thing</h2>
+<p>如果想要的包不在 Bioconductor 而是 CRAN 中甚至是在 GitHub 上，又该怎么办呢？有一个 <a href="https://rdrr.io/">网站</a>
+ 自称可以「搜索 R 的一切」，推荐给你。</p>
+<a class="image-link" href="/blog/2019-05-24-searchbiocinr/20190605234157.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2019-05-24-searchbiocinr/20190605234157.png" width="1191" height="537" alt="" loading="lazy" decoding="async"></a><hr>
+<p><strong>本文作者</strong>：思考问题的熊</p>
+<p><strong>版权声明</strong>：本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by-nc-nd/4.0">知识共享署名 - 非商业性使用 - 禁止演绎 4.0 国际许可协议 (CC BY-NC-ND 4.0)</a>
+ 进行许可。</p>
+<p>如果你对这篇文章感兴趣，欢迎通过邮箱订阅我的 <strong>「熊言熊语」会员通讯</strong>，我将第一时间与你分享<strong>肿瘤生物医药领域最新行业研究进展</strong>和我的<strong>所思所学所想</strong>，<a href="https://newsletter.kaopubear.top/">点此链接</a>
+即可进行免费订阅。</p>
+</div>
+  <div class="meta"><div class="terms">
+  <a href="/blog/UrqlObNL0t/">R</a>
+</div>
+</div>
+  
+  <div class="neighbors">
+    <a href="/blog/2019-06-03-uniq-big-file/"><small>较新一篇</small>大文本另类去重多种解法</a>
+    <a href="/blog/2019-05-19-searchtips4you/"><small>较早一篇</small>给你的高效搜索小技巧</a>
+  </div>
+  
+</article>
+</main>
+  <footer>
+    <div><a href="/blog/archives/">归档</a><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
+    <p>© 思考问题的熊 · 熊言熊语</p>
+  </footer>
+</div>
+<a class="top" aria-label="回到顶部" href="#top"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 10 4l7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<script>const back=document.querySelector('.top');function showTop(){back.classList.toggle('visible',scrollY>450)}showTop();addEventListener('scroll', showTop, {passive:true});</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>因为 AI 终于我可以尝试把自己最好的东西给你 | 熊言熊语</title>
+  <meta name="description" content="写在前面
+Hello，熊言熊语的老友，好久没通过博客和你见面了。此刻，家里重新联网，照例需要和你汇报一下我最近一段时间的思考和工作。
+正如你看到的标题：这次，我终于可以尝试把自己最好的给你。
+关于什么是我最好的东西，这件事情要从很早说起。
+2019 年，我曾在少数派发表过一篇 文献管理工具Zotero上手指南。那时我还在读博，有新的师弟师妹到来时，他们遇到看文献和管理文献的需求，总是会找我聊上几句。我感觉到这是一个高频需求，便想着整理出一篇文章分享给大家，或许能帮到有类似问题的朋友。
+如今回头想想，那时感觉是对的，但没想到这个需求竟如此高。">
+  
+  <link rel="canonical" href="https://kaopubear.top/blog/2025-03-10-ai-paper-search-tool-insightpaper/">
+  <link rel="icon" href="/blog/favicon.ico">
+  <link rel="alternate" type="application/atom+xml" title="熊言熊语" href="/blog/atom.xml">
+  <link rel="stylesheet" href="/blog/katex/katex.min.css">
+  <link rel="stylesheet" href="/blog/site.min.b3f40788bf169fa1b0b2aa28f0568ce6f619e076fd31ade64c56c0f7dad5b041.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<div class="paper">
+  <header>
+    <div class="intro">
+      <div>
+        <a class="brand" href="/blog/">熊言熊语</a>
+        <p>很高兴和你相遇<br>这里正在记录我的所思所学<br>订阅<a href="https://newsletter.kaopubear.top/" rel="noopener" target="_blank">免费邮件通讯</a>接收最新内容</p>
+      </div>
+      <div class="social">
+        <a href="https://t.me/kaopubear" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M21.74 3.34 18.6 20.1c-.23 1.1-.92 1.35-1.86.84l-5.16-3.75-2.49 2.4c-.27.27-.5.5-1.04.5l.38-5.28 9.61-8.66c.42-.37-.1-.58-.65-.24L5.52 13.38.42 11.8c-1.11-.36-1.12-1.11.23-1.65L20.05 2.7c.9-.34 1.89.21 1.69.64Z"/></svg></a>
+        <a href="/blog/atom.xml" aria-label="订阅 Atom" title="订阅 Atom"><svg width="18" height="18" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="19" r="2.3"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></a>
+      </div>
+    </div>
+    <div class="bar">
+      <nav aria-label="主导航">
+        <a href="/blog/">首页</a>
+        <a href="/blog/archives/">归档</a>
+        <a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a>
+      </nav>
+      <form role="search" action="/blog/search/" method="get">
+        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+        <input name="q" type="search" aria-label="搜索文章" placeholder="搜索文章" maxlength="100">
+      </form>
+    </div>
+  </header>
+  <main id="main">
+<article class="entry">
+  <h1>因为 AI 终于我可以尝试把自己最好的东西给你</h1>
+  <div class="dateline"><time>2025-02-27</time>　2699 字　约 10 分钟阅读</div>
+  <div class="prose"><h2 id="写在前面">写在前面</h2>
+<p>Hello，熊言熊语的老友，好久没通过博客和你见面了。此刻，家里重新联网，照例需要和你汇报一下我最近一段时间的思考和工作。</p>
+<p>正如你看到的标题：这次，我终于可以尝试把自己最好的给你。</p>
+<p>关于什么是我最好的东西，这件事情要从很早说起。</p>
+<p>2019 年，我曾在少数派发表过一篇 <a href="https://sspai.com/post/56724">文献管理工具Zotero上手指南</a>
+。那时我还在读博，有新的师弟师妹到来时，他们遇到看文献和管理文献的需求，总是会找我聊上几句。我感觉到这是一个高频需求，便想着整理出一篇文章分享给大家，或许能帮到有类似问题的朋友。</p>
+<p>如今回头想想，那时感觉是对的，但没想到这个需求竟如此高。</p>
+<a class="image-link" href="/blog/2025-03-10-ai-paper-search-tool-insightpaper/vmw8igpnl.webp" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2025-03-10-ai-paper-search-tool-insightpaper/vmw8igpnl.webp" width="1356" height="500" alt="" loading="lazy" decoding="async"></a><p>看着文章从一万阅读量增长到十万，再到如今的三十四万，我发现了两件事：</p>
+<ul>
+<li>于我而言，利己与利他相辅相成，因为总有人和我有一样的问题和需求；</li>
+<li>在分享这件事上，只要我毫无保留地与你分享我最真诚的想法和方法，总有机会能和你共鸣或者帮到你。</li>
+</ul>
+<p>自那以后，过去多年，无论是写文章、录播客还是更新这份邮件通讯，无论是分享所思所想还是专业所学，我做的每一件事的本质，都是将自己日常输入的大量信息，通过逐渐形成的一套逻辑方法进行追踪、过滤、加工和整理，变成更清晰的内容输出。</p>
+<p>我因此受益，分享后又恰好能帮助一些与我同频的人。这种开心和满足，也是我持续下去的重要动力。</p>
+<p>在这个过程中，我逐渐意识到一个似乎无解的问题：我分享的思考和内容越多，似乎起到的作用反而越小。因为读者数量日益庞大，大家的真实问题和兴趣点越来越个性化。</p>
+<p>这就像是：我加倍努力磨练自己的渔具和钓法，与你分享我钓到的鱼，但这些鱼可能并不是你真正需要的品种。</p>
+<p>某种程度上的不匹配，让我逐渐怀疑这类分享的价值。或许我更应该分享这套钓法和渔具，那才是我最好的东西。 但该如何做到呢？</p>
+<h2 id="ai-改变了我也重塑了我">AI 改变了我，也重塑了我</h2>
+<p>2022 年 12 月初，OpenAI 发布了 ChatGPT。</p>
+<p>作为常年在互联网上冲浪的人，我第一时间注册了账号体验，起初觉得很好玩。转眼到了 2023 年 3 月，OpenAI 正式发布 GPT-3.5 的开发者 API。结合一直想做点什么的念头，我尝试将自己有限的编程能力与它结合起来。</p>
+<p>如果能做出一个自己用的产品，那将是一件挺酷的事情。</p>
+<p>于是，在 2023 年 6 月，我写下了第一条 <a href="https://www.wolai.com/insightpaper/95HvsaYgetTRed6HJTkYXk">InsightPaper 产品更新日志</a>
+。</p>
+<a class="image-link" href="/blog/2025-03-10-ai-paper-search-tool-insightpaper/yeo7fge9d.webp" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2025-03-10-ai-paper-search-tool-insightpaper/yeo7fge9d.webp" width="1200" height="724" alt="" loading="lazy" decoding="async"></a><p>后面的细节以后有机会再细讲。</p>
+<p>总之，随着之后一年半时间大语言模型能力的快速发展，这个工具从第一天上线，经过了 600 多天的迭代，</p>
+<p>也让我真正有机会将这些年自己形成的信息追踪、过滤、加工和整理逻辑，以及不同维度的科研方法提炼并产品化，实现了从鱼到渔的转变。就有了今天的 InsightPaper，一个利用业余时间缓慢但持续迭代优化的小东西。</p>
+<p>我自己手撸的一个 <a href="https://insightpaper.work/zh">InsightPaper主页</a>
+，也欢迎你访问。</p>
+<a class="image-link" href="/blog/2025-03-10-ai-paper-search-tool-insightpaper/mx56alg85.webp" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2025-03-10-ai-paper-search-tool-insightpaper/mx56alg85.webp" width="2640" height="1100" alt="" loading="lazy" decoding="async"></a><h2 id="我能给你最好的东西">我能给你最好的东西</h2>
+<p>过去半年多，几乎每个晚上和周末，我都在专心做一件事：希望能尽早将它交付给你体验。</p>
+<p>正如前面提到的，随着读者基数和范围的扩大，我能学习和了解的信息与知识显得越来越有限。然而，如果我能将这套科研学习的方法和思路转化为可复用的工具，这或许就是我能给你的最好东西。</p>
+<p>InsightPaper 是一款深度整合了大语言模型能力的研究进展追踪、论文学习和科研辅助工具。其核心目标是将“追踪、过滤、加工和整理”的信息处理四步法融入科学研究的每个步骤。</p>
+<p>如果你打开 InsightPaper 的 <a href="https://app.insightpaper.work/">基础版网站</a>
+（最早开发的版本），其核心功能包括论文智能检索总结、预印本智能检索总结和相似论文推荐三大模块。</p>
+<p>例如，在论文智能检索总结功能中，你可以根据关键词、杂志、作者和论文类型进行检索，检索结果将由大模型进行智能总结。</p>
+<a class="image-link" href="/blog/2025-03-10-ai-paper-search-tool-insightpaper/gk06s43xd.webp" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2025-03-10-ai-paper-search-tool-insightpaper/gk06s43xd.webp" width="2618" height="1442" alt="" loading="lazy" decoding="async"></a><p>具体使用效果和介绍，你可以访问它的 <a href="https://www.bilibili.com/video/BV1rNAYe8EvW/?share_source=copy_web&amp;vd_source=2c0484e037fc27e6788d8ac6abf8d57d">功能介绍短视频</a>
+ 了解，或直接扫码观看视频。</p>
+<a class="image-link" href="/blog/2025-03-10-ai-paper-search-tool-insightpaper/n2k6fpoy8.webp" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2025-03-10-ai-paper-search-tool-insightpaper/n2k6fpoy8.webp" width="408" height="460" alt="" loading="lazy" decoding="async"></a><p>至于为什么要这样设计，以及为何要将预印本智能检索总结和相似论文推荐功能独立出来，如果你听过我在中科院信息素养论坛的讲座或早先的 <a href="https://www.xiaoyuzhoufm.com/episode/5edcd2c8418a84a046d5f831">相关播客</a>
+，就会知道，我曾分享过如何像追剧一样追论文，其中的思考方式和方法在这三个功能中得到了初步体现。</p>
+<p>过去两年，我几乎订阅了市面上所有相关类型的付费产品，包括 ChatGPT、Claude、Perplexity、Scite、Consensus 等。</p>
+<a class="image-link" href="/blog/2025-03-10-ai-paper-search-tool-insightpaper/xkops34ze.webp" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2025-03-10-ai-paper-search-tool-insightpaper/xkops34ze.webp" width="1488" height="614" alt="" loading="lazy" decoding="async"></a><p>然而，深度使用后，我发现这些工具都无法顺手地满足我的实际需求。</p>
+<p>于是我想，为什么不将自己科研过程中的思路和方法按场景划分，开发成自己的一些列工具呢？这个实现过程多少有些美妙。</p>
+<p>如果你现在打开 InsightPaper 的 <a href="https://chat.insightpaper.work/">高阶版网站</a>
+（目前持续迭代的最新版本），会看到已上线 7 个高阶功能。</p>
+<a class="image-link" href="/blog/2025-03-10-ai-paper-search-tool-insightpaper/r8xkbknv0.webp" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2025-03-10-ai-paper-search-tool-insightpaper/r8xkbknv0.webp" width="2220" height="1208" alt="" loading="lazy" decoding="async"></a><p>这 7 个高阶功能分别是：</p>
+<ul>
+<li>日常学术讨论：基于 DeepSeek R1 满血版深度推理模型，针对学术科研场景优化的讨论助手，带有对话记忆功能，擅长引导和询问关键信息。你可以将它看作日常的学术指导教师，讨论任意学术问题。</li>
+<li>主题深度调研：基于多个生物医学文献数据库进行深入主题调研，支持“检索更相关”和“检索更新”两种模式，所有回答均基于最新文献。专业、准确、高效地协助你进行科学主题调研。</li>
+<li>高质量综述生成：采用多角色专家团模式，根据用户输入的主题结合最新文献，生成高质量中英文综述。通过多角色模式，帮你准确、全面、快速调研话题并生成详细综述。</li>
+<li>PDF 论文多维伴读：整合超长文本处理和记忆功能，针对论文理解优化，内置丰富提示。结合我的论文学习方法论，与你一起精读论文。</li>
+<li>论文图表高级解读：使用最新视觉多模态模型，针对论文图表优化，提供由浅入深的详细解读。让复杂图表的理解、分析和复现更高效。</li>
+<li>英文论文草稿润色：从语法、逻辑和结构等多方面润色英文论文草稿。专业、高效地协助你完成草稿润色。</li>
+<li>中文论文草稿翻译：由多专家组成的翻译工作流，协助将中文草稿翻译成英文初稿。专业、高效地完成翻译工作。</li>
+<li>多模型交叉验证：与多个最新 AI 大模型对话，用于交叉验证和比较结果差异。帮助你比较不同模型的回答。</li>
+</ul>
+<a class="image-link" href="/blog/2025-03-10-ai-paper-search-tool-insightpaper/0mv6ilkmz.webp" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2025-03-10-ai-paper-search-tool-insightpaper/0mv6ilkmz.webp" width="2182" height="1262" alt="" loading="lazy" decoding="async"></a><p>以上每个工具都由多个模型协作完成复杂工作流，其中最复杂的运行一次需调用 25 次不同基座模型和 5-10 次论文检索，你可以将它们每一个都视为独立功能的小软件。</p>
+<p>更重要的是，每个工具背后都是我日常科研学习中提炼的一个真实场景和对应方法。</p>
+<p>例如，我日常高频使用的 主题深度调研 工具也录制了一个 <a href="https://www.bilibili.com/video/BV1rNAYe8EvW/?share_source=copy_web&amp;vd_source=2c0484e037fc27e6788d8ac6abf8d57d">功能使用短视频</a>
+ 供你参考。你可以点击链接或者扫码观看。</p>
+<a class="image-link" href="/blog/2025-03-10-ai-paper-search-tool-insightpaper/7kxesv62n.webp" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2025-03-10-ai-paper-search-tool-insightpaper/7kxesv62n.webp" width="402" height="442" alt="" loading="lazy" decoding="async"></a><h2 id="关于-insightpaper-的未来">关于 InsightPaper 的未来</h2>
+<p>目前上线的 <a href="https://app.insightpaper.work/">InsightPaper 基础版</a>
+ 和 <a href="https://chat.insightpaper.work/">高阶版工具</a>
+，只是我梳理出的部分高频场景。</p>
+<p>后续计划逐步开发更多类似场景和工具，同时已上线的工具也在不断优化和更新，自己的狗粮自己吃。</p>
+<p>正如开头所说，于我而言，利己与利他相辅相成，因为总有人和我有相同的问题和需求。我希望这个工具能成为你我之间新的交流契机。</p>
+<p>在规划 InsightPaper 的定位时，我深知 AI 当前的问题和缺陷。</p>
+<p>因此，基于 AI 的 InsightPaper 不应仅提供尽可能准确的答案，更重要的是像一个伙伴一样，陪你一起探索答案。</p>
+<p>当你看到这封通讯时，为了让更多朋友能直接使用，我在力所能及的范围内为不同的高阶工具都提供了每天更新的使用额度，以满足轻度使用需求， <a href="https://chat.insightpaper.work/">点击这里直达</a>
+。</p>
+<p>作为业余时间开发的 side project，我深知它还有许多不足，因此欢迎你多多体验并提供反馈。</p>
+<h2 id="关于熊言熊语博客">关于熊言熊语博客</h2>
+<p>随着 InsightPaper 第一阶段版本的闭门开发结束并与你见面，接下来，我将继续通过博客分享行业内容和科研进展。</p>
+<p>我想，借助 InsightPaper 的能力，自己可以用更高的效率创作更深入的内容。</p>
+<p>为了感谢深入支持过自己的老朋友，如果你曾作为「熊言熊语」邮件通讯的年度付费会员并且未领取过 InsightPaper 内测期的老友权益，欢迎你通过微信(kaopu_bear)联系我，告知你的订阅邮箱，我将为你开通一个月的高阶工具会员权限，足以进行更全面深入的使用。</p>
+<p>以及，只要你阅读到了这里，也许你也对这个工具很感兴趣，只需要通过微信(kaopu_bear)联系我，并备注「邮件通讯」，我也将可以为你开通一周的高阶工具会员权限，希望你可以喜欢。</p>
+<p>以上，下次再见～</p>
+</div>
+  <div class="meta"><div class="terms">
+  <a href="/blog/hSReBZiry/">熊言熊语</a><a href="/blog/tg-VHYKad/">工具</a><a href="/blog/EqrCpMmApu/">文献</a>
+</div>
+</div>
+  
+  <div class="neighbors">
+    <a href="/blog/2025-05-10-my-ai4science-experience/"><small>较新一篇</small>焦虑的反面是具体：用3年AI实践和你分享这份AI科研心得指南</a>
+    <a href="/blog/2024-08-03-guardant-shield-fda-5-year/"><small>较早一篇</small>Guardant Shield 获批：详谈这5年你该了解的按部就班、跌跌撞撞 、布局和野望</a>
+  </div>
+  
+</article>
+</main>
+  <footer>
+    <div><a href="/blog/archives/">归档</a><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
+    <p>© 思考问题的熊 · 熊言熊语</p>
+  </footer>
+</div>
+<a class="top" aria-label="回到顶部" href="#top"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 10 4l7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<script>const back=document.querySelector('.top');function showTop(){back.classList.toggle('visible',scrollY>450)}showTop();addEventListener('scroll', showTop, {passive:true});</script>
+</body>
+</html>

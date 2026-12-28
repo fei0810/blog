@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>csvtk命令行版极简dplyr | 熊言熊语</title>
+  <meta name="description" content="写在前面
+什么时候写 csvtk 呀，csvtk 也借鉴了些 datamash 的东西。
+之前写 datamash 的使用教程，收到了一位读者的私信，内容如上。">
+  
+  <link rel="canonical" href="https://kaopubear.top/blog/2019-06-28-csvtkbasic/">
+  <link rel="icon" href="/blog/favicon.ico">
+  <link rel="alternate" type="application/atom+xml" title="熊言熊语" href="/blog/atom.xml">
+  <link rel="stylesheet" href="/blog/katex/katex.min.css">
+  <link rel="stylesheet" href="/blog/site.min.b3f40788bf169fa1b0b2aa28f0568ce6f619e076fd31ade64c56c0f7dad5b041.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<div class="paper">
+  <header>
+    <div class="intro">
+      <div>
+        <a class="brand" href="/blog/">熊言熊语</a>
+        <p>很高兴和你相遇<br>这里正在记录我的所思所学<br>订阅<a href="https://newsletter.kaopubear.top/" rel="noopener" target="_blank">免费邮件通讯</a>接收最新内容</p>
+      </div>
+      <div class="social">
+        <a href="https://t.me/kaopubear" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M21.74 3.34 18.6 20.1c-.23 1.1-.92 1.35-1.86.84l-5.16-3.75-2.49 2.4c-.27.27-.5.5-1.04.5l.38-5.28 9.61-8.66c.42-.37-.1-.58-.65-.24L5.52 13.38.42 11.8c-1.11-.36-1.12-1.11.23-1.65L20.05 2.7c.9-.34 1.89.21 1.69.64Z"/></svg></a>
+        <a href="/blog/atom.xml" aria-label="订阅 Atom" title="订阅 Atom"><svg width="18" height="18" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="19" r="2.3"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></a>
+      </div>
+    </div>
+    <div class="bar">
+      <nav aria-label="主导航">
+        <a href="/blog/">首页</a>
+        <a href="/blog/archives/">归档</a>
+        <a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a>
+      </nav>
+      <form role="search" action="/blog/search/" method="get">
+        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+        <input name="q" type="search" aria-label="搜索文章" placeholder="搜索文章" maxlength="100">
+      </form>
+    </div>
+  </header>
+  <main id="main">
+<article class="entry">
+  <h1>csvtk命令行版极简dplyr</h1>
+  <div class="dateline"><time>2019-06-28</time>　2590 字　约 11 分钟阅读</div>
+  <div class="prose"><h2 id="写在前面">写在前面</h2>
+<blockquote>
+<p>什么时候写 csvtk 呀，csvtk 也借鉴了些 datamash 的东西。</p>
+</blockquote>
+<p>之前写 <a href="/blog/2019-06-19-datamashmanual/">datamash 的使用教程</a>
+，收到了一位读者的私信，内容如上。</p>
+<p>话说这位读者不是别人，正是大名鼎鼎 seqkit 和 csvtk 的开发者 <a href="https://github.com/shenwei356">shenwei356</a>
+ (github ID)，江湖人称「爪哥」。我从来没有问过他为什么 ID 有个数字后缀「356」，我私以为是一年 365 天里有 356 天他都在写程序，剩下的几天过年放假。说到爪哥，如果你看到这篇文章之前不知道他我不怪你，但是今天以后希望他可以每天都和你在一起。</p>
+<p>爪哥用两个工具就让自己在生物信息领域有了一席之地。其中 seqkit 是用来处理 fasta/q 文本的工具，这篇文章要写的 csvtk 是处理 c/tsv 文本的工具。如果你感觉我的说法夸张了，不妨想想每天接触到的各种文件，无论是 gff 还是 bed 还是 sam 甚至是 vcf，其本质都是 tsv 格式，再加上 seqkit 针对的 fasta 和 fastq。如果你能熟练使用这两个工具，今后的每一天就都会感受到爪哥无微不至的关怀。我经常在敲完一行命令后会在心里大喊一声「爪哥 NB」。</p>
+<h2 id="csvtk-特点">csvtk 特点</h2>
+<p>熟悉 Linux 的人谈到命令行的文本处理，定会奉上文本处理「三剑客」：awk，sed，grep。csvtk 并不想抢他们的风头，而是可以无痛的整合到各种处理流程中。它凭借自己的特点，让命令行里的文本处理更容易。</p>
+<p>csvtk 的特点之一是对 header 的识别和处理，它可以让你省去很多原本在使用 awk 等命令时针对 header 行的代码。既然考虑到了 header，特点之二就是支持通过列名来进行列的选择，这里的选择还包括<strong>反选</strong>和<strong>模糊选择</strong>。除此之外，之所以说便于和其他流程的整合，还因为它可以直接处理标准输入和压缩文本，同时这个软件本身不需要编译也没有任何其它依赖，非常容易安装，conda 可以直接搞定。</p>
+<p>csvtk 本身支持多线程以及若干子命令，用起来会发现通常其速度和效率比在 python 和 R 中输入很多行代码都要高。如果这些依旧不能打动你，csvtk 还有一个神奇的功能：直接用一行代码在命令行里<strong>画图</strong>。真 6。</p>
+<h2 id="csvtk-介绍">csvtk 介绍</h2>
+<p>csvtk 有三十多个子命令，基本上可以理解为是<strong>命令行版极简 dplyr 加若干 linux 命令的增强整合</strong>。子命令按照类别和功能分类，可以分为如下几类，其中结尾带有<code>+</code>的子命令是我常用的和值得尤其关注的。</p>
+<h3 id="文本信息类">文本信息类</h3>
+<ul>
+<li><code>headers</code> 打印首行（列名）</li>
+<li><code>dim</code> 查看文件的行列数 ，和 R 中的 <code>dim</code> 类似 <code>+</code></li>
+<li><code>summary</code> 对所选列进行简单的描述性统计，如果是统计内容是数字，则类似于 R 中的 <code>summary()</code> ，同时支持分组统计。如果统计内容是文本，支持类似于 <code>datamash</code> 的多内容统计。<code>+</code></li>
+</ul>
+<h3 id="格式转化类">格式转化类</h3>
+<ul>
+<li><code>pretty</code> 可以让 csv 变成漂亮的对齐易读表格<code>+</code></li>
+<li><code>transpose</code> 类似于 R 中的<code>t()</code>对数据进行转置</li>
+<li><code>csv2json</code> 则可以让数据转换为 json 格式</li>
+<li><code>csv2md</code> 则是炫酷的直接变成 markdown 支持的表格<code>+</code></li>
+</ul>
+<h3 id="集合操作类">集合操作类</h3>
+<p>这一类命令是操作的重点，有很多子命令，其中部分类似于 unix 中对应的命令但又有所区别。</p>
+<ul>
+<li><code>head</code> 查看文件开始若干行</li>
+<li><code>concat</code> 合并文件，类似于<code>cat</code>但是可以按照列名进行匹配合并</li>
+<li><code>sample</code> 按照比例对文本进行提取</li>
+<li><code>cut</code> 按照列选择，支持列数和列名，支持反选和模糊选择<code>+</code></li>
+<li><code>uniq</code> <strong>无需排序</strong>进行去重<code>+</code></li>
+<li><code>freq</code> 所选字段评率统计</li>
+<li><code>inter</code> 多个文件取交集</li>
+<li><code>grep</code> 类似于 lunix 的 grep，支持正则和反选等操作<code>+</code></li>
+<li><code>filter</code> 按照数学表达式筛选，支持多列判断，精简版</li>
+<li><code>filter2</code> 按照数学表达式筛选，约等于 lunix 中的 awk，复杂版<code>+</code></li>
+<li><code>join</code> 按照字段合并多个文件，类似于 linux 的 join</li>
+<li><code>split</code> 按照某列值拆分文件，也就是分组保存为多个文件</li>
+<li><code>collapse</code> 按照所选字段的 key 合并其它字段<code>+</code></li>
+</ul>
+<h3 id="文本编辑类">文本编辑类</h3>
+<p>如果你熟悉 R 中的 dplyr，这类型的子命令中有不少都会让你感觉熟悉。</p>
+<ul>
+<li><code>add-header</code> 增加列名</li>
+<li><code>del-header</code> 删除列名</li>
+<li><code>rename</code> 对列重命名</li>
+<li><code>rename2</code> 支持正则表达式的列重命名</li>
+<li><code>replace</code> 通过正则表达式替换所选列对应的内容，支持捕获变量，内置特殊替换符号<code>+</code></li>
+<li><code>mutate</code> 对某一列进行正则表达处理增加新的一列</li>
+<li><code>mutate2</code> 对多列进行 awk 类似的字符和数学表达式处理，增加新列<code>+</code></li>
+<li><code>gather</code> 类似于 dplyr 中的<code>gather()</code>函数，数据「由宽变长」</li>
+<li><code>sort</code> 支持按照一列或者多列排序，且支持自定义顺序排序</li>
+</ul>
+<h3 id="画图">画图</h3>
+<p>借助 gonum 中的 plot 包，csvtk 还可以直接画一些基本的统计图，这功能其实已经超越 dplyr 向着 ggplot2 挺进了。画图相关命令可以根据文件后缀自动确定输出类型。</p>
+<p>plot 支持 boxplot, histogram, line 和 scatter 四种图，图的主要元素都可以设置，支持的输出格式包括 eps/pdf/svg/tiff/jpg/png，对应如下三个命令：</p>
+<ul>
+<li><code>csvtk plot hist</code></li>
+<li><code>csvtk plot box</code></li>
+<li><code>csvtk plot line</code></li>
+</ul>
+<h2 id="csvtk-示例">csvtk 示例</h2>
+<p>因为篇幅的原因，这里仅展示几个使用示例，更多更详细的内容可以直接参考爪哥写的使用文档。另外本文使用的数据也来自官方测试数据。</p>
+<h3 id="描述统计量">描述统计量</h3>
+<p>csvtk 的 <code>summary</code> 命令有两个亮点，第一是支持对文本和数值的多种分组统计；第二个是可以过滤对应字段的非数值内容（比如<code>N/A</code>）。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>$ cat digitals2.csv
+</span></span><span style="display:flex"><span>f1,f2,f3,f4,f5
+</span></span><span style="display:flex"><span>foo,bar,xyz,1,0
+</span></span><span style="display:flex"><span>foo,bar2,xyz,1.5,-1
+</span></span><span style="display:flex"><span>foo,bar2,xyz,3,2
+</span></span><span style="display:flex"><span>foo,bar,xyz,5,3
+</span></span><span style="display:flex"><span>foo,bar2,xyz,N/A,4
+</span></span></code></pre></div><p>针对上述数据，按照第一列和第二列进行分组，同时计算第四列和第五列的和，排除非数值内容，以易读方式输出结果。命令如下：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>$ cat digitals2.csv | <span style="color:#4070a0;font-weight:bold">\
+</span></span></span><span style="display:flex"><span>csvtk summary -i -f f4:sum,f5:sum -g f1,f2 | <span style="color:#4070a0;font-weight:bold">\
+</span></span></span><span style="display:flex"><span>csvtk pretty
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>f1    f2     f4:sum   f5:sum
+</span></span><span style="display:flex"><span>bar   xyz    7.00     106.00
+</span></span><span style="display:flex"><span>bar   xyz2   4.00     4.00
+</span></span><span style="display:flex"><span>foo   bar    6.00     3.00
+</span></span><span style="display:flex"><span>foo   bar2   4.50     5.00
+</span></span></code></pre></div><h3 id="一键变漂亮">一键变漂亮</h3>
+<p>上面已经用到的<code>pretty</code>命令可以让输出的结果更加易读。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>$ cat names.csv
+</span></span><span style="display:flex"><span>id,first_name,last_name,username
+</span></span><span style="display:flex"><span>11,Rob,Pike,rob
+</span></span><span style="display:flex"><span>2,Ken,Thompson,ken
+</span></span><span style="display:flex"><span>4,Robert,Griesemer,gri
+</span></span><span style="display:flex"><span>1,Robert,Thompson,abc
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>$ cat names.csv |csvtk pretty
+</span></span><span style="display:flex"><span>id   first_name   last_name   username
+</span></span><span style="display:flex"><span><span style="color:#40a070">11</span>   Rob          Pike        rob
+</span></span><span style="display:flex"><span><span style="color:#40a070">2</span>    Ken          Thompson    ken
+</span></span><span style="display:flex"><span><span style="color:#40a070">4</span>    Robert       Griesemer   gri
+</span></span><span style="display:flex"><span><span style="color:#40a070">1</span>    Robert       Thompson    abc
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>$ cat names.csv |csvtk pretty -r
+</span></span><span style="display:flex"><span>id   first_name   last_name   username
+</span></span><span style="display:flex"><span><span style="color:#40a070">11</span>          Rob        Pike        rob
+</span></span><span style="display:flex"><span> <span style="color:#40a070">2</span>          Ken    Thompson        ken
+</span></span><span style="display:flex"><span> <span style="color:#40a070">4</span>       Robert   Griesemer        gri
+</span></span><span style="display:flex"><span> <span style="color:#40a070">1</span>       Robert    Thompson        abc
+</span></span></code></pre></div><h3 id="无需排序快速去重">无需排序快速去重</h3>
+<p>之前曾经讨论<a href="/blog/2019-06-03-uniq-big-file/">一个大文本去重的问题</a>
+，从当时的结果来看，对于大文本在 linux 中排序是去重的主要限速步骤。但是在 csvtk 中，可以不通过排序而直接进行去重。针对当时的问题，对于一个 3,741,430 行的文本，先排序再去重需要 30s 左右的时间，而使用 csvtk uniq 仅需要两三秒。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span><span style="color:#007020">time</span> awk <span style="color:#4070a0">&#39;OFS=&#34;\t&#34; { if($1&gt;$2){print $2,$1,$3} else {print} }&#39;</span> howtouniq.txt <span style="color:#4070a0;font-weight:bold">\
+</span></span></span><span style="display:flex"><span>    | csvtk uniq -H -t -f 1,2 &gt; howtouniq.txt.awk-csvtk
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#real    0m2.674s</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#user    0m5.660s</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#sys     0m0.482s</span>
+</span></span></code></pre></div><h3 id="复杂条件筛选数据">复杂条件筛选数据</h3>
+<p>csvtk 中的 <code>filter2</code> 支持使用复杂条件筛选数据，类似于 awk。首先支持 <code>+ - / * &amp; | ^ ** %</code> 等运算，也支持<code>&gt; &gt;= &lt; &lt;= == != =~ !~</code>，同时还可以使用<code>|| &amp;&amp;</code> 对多个条件进行组合。例如：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>$ cat names.csv
+</span></span><span style="display:flex"><span>id,first_name,last_name,username
+</span></span><span style="display:flex"><span>11,<span style="color:#4070a0">&#34;Rob&#34;</span>,<span style="color:#4070a0">&#34;Pike&#34;</span>,rob
+</span></span><span style="display:flex"><span>2,Ken,Thompson,ken
+</span></span><span style="display:flex"><span>4,<span style="color:#4070a0">&#34;Robert&#34;</span>,<span style="color:#4070a0">&#34;Griesemer&#34;</span>,<span style="color:#4070a0">&#34;gri&#34;</span>
+</span></span><span style="display:flex"><span>1,<span style="color:#4070a0">&#34;Robert&#34;</span>,<span style="color:#4070a0">&#34;Thompson&#34;</span>,<span style="color:#4070a0">&#34;abc&#34;</span>
+</span></span><span style="display:flex"><span>NA,<span style="color:#4070a0">&#34;Robert&#34;</span>,<span style="color:#4070a0">&#34;Abel&#34;</span>,<span style="color:#4070a0">&#34;123&#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>$ cat names.csv | csvtk filter2 -f <span style="color:#4070a0">&#39;$id &gt; 3 || $username==&#34;ken&#34;&#39;</span>
+</span></span><span style="display:flex"><span>id,first_name,last_name,username
+</span></span><span style="display:flex"><span>11,Rob,Pike,rob
+</span></span><span style="display:flex"><span>2,Ken,Thompson,ken
+</span></span><span style="display:flex"><span>4,Robert,Griesemer,gri
+</span></span></code></pre></div><h3 id="快速添加新列">快速添加新列</h3>
+<p>使用<code>mutate2</code>可以按照复杂运算快速添加新的内容，支持的操作和<code>filter2</code>一致。</p>
+<p>比如拼接字符串：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>$ cat names.csv  <span style="color:#4070a0;font-weight:bold">\
+</span></span></span><span style="display:flex"><span>    | csvtk mutate2 -n full_name -e <span style="color:#4070a0">&#39; $first_name + &#34; &#34; + $last_name &#39;</span> <span style="color:#4070a0;font-weight:bold">\
+</span></span></span><span style="display:flex"><span>    | csvtk pretty
+</span></span><span style="display:flex"><span>id   first_name   last_name   username   full_name
+</span></span><span style="display:flex"><span><span style="color:#40a070">11</span>   Rob          Pike        rob        Rob Pike
+</span></span><span style="display:flex"><span><span style="color:#40a070">2</span>    Ken          Thompson    ken        Ken Thompson
+</span></span><span style="display:flex"><span><span style="color:#40a070">4</span>    Robert       Griesemer   gri        Robert Griesemer
+</span></span><span style="display:flex"><span><span style="color:#40a070">1</span>    Robert       Thompson    abc        Robert Thompson
+</span></span><span style="display:flex"><span>NA   Robert       Abel        <span style="color:#40a070">123</span>        Robert Abel
+</span></span></code></pre></div><p>甚至还可以通过三元运算符进行判断填空：</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>cat digitals.tsv | csvtk mutate2 -t -H -e <span style="color:#4070a0">&#39;$1 &gt; 5 ? &#34;big&#34; : &#34;small&#34; &#39;</span>
+</span></span><span style="display:flex"><span><span style="color:#40a070">4</span>       <span style="color:#40a070">5</span>       <span style="color:#40a070">6</span>       small
+</span></span><span style="display:flex"><span><span style="color:#40a070">1</span>       <span style="color:#40a070">2</span>       <span style="color:#40a070">3</span>       small
+</span></span><span style="display:flex"><span><span style="color:#40a070">7</span>       <span style="color:#40a070">8</span>       <span style="color:#40a070">0</span>       big
+</span></span><span style="display:flex"><span><span style="color:#40a070">8</span>       1,000   <span style="color:#40a070">4</span>       big
+</span></span></code></pre></div><h3 id="单行命令快速出图">单行命令快速出图</h3>
+<p>在测试数据中，有一组数据包含不同组别的序列长度和 GC 含量，可以通过<code>plot hist</code>绘制长度的直方图，通过<code>plot box</code>绘制每组的 GC 含量箱线图。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>$ zcat grouped_data.tsv.gz | head -n <span style="color:#40a070">5</span> | csvtk -t pretty
+</span></span><span style="display:flex"><span>Group     Length   GC Content
+</span></span><span style="display:flex"><span>Group A   <span style="color:#40a070">97</span>       57.73
+</span></span><span style="display:flex"><span>Group A   <span style="color:#40a070">95</span>       49.47
+</span></span><span style="display:flex"><span>Group A   <span style="color:#40a070">97</span>       49.48
+</span></span><span style="display:flex"><span>Group A   <span style="color:#40a070">100</span>      51.00
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>csvtk -t plot hist grouped_data.tsv.gz -f <span style="color:#40a070">2</span> --title Histogram -o histogram.png
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>csvtk -t plot box grouped_data.tsv.gz -g <span style="color:#4070a0">&#34;Group&#34;</span> -f <span style="color:#4070a0">&#34;GC Content&#34;</span> --width <span style="color:#40a070">3</span> --title <span style="color:#4070a0">&#34;Box plot&#34;</span> &gt; boxplot.png
+</span></span></code></pre></div><a class="image-link" href="/blog/2019-06-28-csvtkbasic/20190627224719.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2019-06-28-csvtkbasic/20190627224719.png" width="576" height="432" alt="" loading="lazy" decoding="async"></a><a class="image-link" href="/blog/2019-06-28-csvtkbasic/20190627224729.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2019-06-28-csvtkbasic/20190627224729.png" width="288" height="432" alt="" loading="lazy" decoding="async"></a><h2 id="one-more-thing">one more thing</h2>
+<p>文末还是要说回开发者。爪哥是一个非常勤奋的人，可以看看他的 GitHub，嗯，真绿。csvtk 最近一次 commit 是在 8 天前，seqkit 最近一次 commit 也是在 8 天前。</p>
+<a class="image-link" href="/blog/2019-06-28-csvtkbasic/20190627225102.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2019-06-28-csvtkbasic/20190627225102.png" width="787" height="206" alt="" loading="lazy" decoding="async"></a><p>所以，如果你在使用过程中有什么问题和需求，不妨去给他提几个 issue，没准他一顺手就实现了你的想法。</p>
+<hr>
+<p><strong>本文作者</strong>：思考问题的熊</p>
+<p><strong>版权声明</strong>：本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by-nc-nd/4.0">知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议 (CC BY-NC-ND 4.0)</a>
+ 进行许可。</p>
+<p>如果你对这篇文章感兴趣，欢迎通过邮箱订阅我的 <strong>「熊言熊语」会员通讯</strong>，我将第一时间与你分享<strong>肿瘤生物医药领域最新行业研究进展</strong>和我的<strong>所思所学所想</strong>，<a href="https://newsletter.kaopubear.top/">点此链接</a>
+即可进行免费订阅。</p>
+</div>
+  <div class="meta"><div class="terms">
+  <a href="/blog/bPxOfgU9YC/">数据科学</a><a href="/blog/v0Xcy0jQaT/">linux</a>
+</div>
+</div>
+  
+  <div class="neighbors">
+    <a href="/blog/2019-07-05-mypresentationlist/"><small>较新一篇</small>我的私人学术报告准备清单</a>
+    <a href="/blog/2019-06-22-weeklypaper/"><small>较早一篇</small>每周文献-190622-ATAC-seq和转录本从头组装新方法</a>
+  </div>
+  
+</article>
+</main>
+  <footer>
+    <div><a href="/blog/archives/">归档</a><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
+    <p>© 思考问题的熊 · 熊言熊语</p>
+  </footer>
+</div>
+<a class="top" aria-label="回到顶部" href="#top"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 10 4l7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<script>const back=document.querySelector('.top');function showTop(){back.classList.toggle('visible',scrollY>450)}showTop();addEventListener('scroll', showTop, {passive:true});</script>
+</body>
+</html>

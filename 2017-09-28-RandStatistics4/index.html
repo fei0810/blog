@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>统计学基础与 R-4 | 熊言熊语</title>
+  <meta name="description" content="写在前面
+入门生物信息，所有人都绕不开统计基础知识和相关实现方式。本章我们将简要介绍统计学相关基础知识以及如何使用 R 语言进行简单地计算和分析。">
+  
+  <link rel="canonical" href="https://kaopubear.top/blog/2017-09-28-RandStatistics4/">
+  <link rel="icon" href="/blog/favicon.ico">
+  <link rel="alternate" type="application/atom+xml" title="熊言熊语" href="/blog/atom.xml">
+  <link rel="stylesheet" href="/blog/katex/katex.min.css">
+  <link rel="stylesheet" href="/blog/site.min.b3f40788bf169fa1b0b2aa28f0568ce6f619e076fd31ade64c56c0f7dad5b041.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<div class="paper">
+  <header>
+    <div class="intro">
+      <div>
+        <a class="brand" href="/blog/">熊言熊语</a>
+        <p>很高兴和你相遇<br>这里正在记录我的所思所学<br>订阅<a href="https://newsletter.kaopubear.top/" rel="noopener" target="_blank">免费邮件通讯</a>接收最新内容</p>
+      </div>
+      <div class="social">
+        <a href="https://t.me/kaopubear" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M21.74 3.34 18.6 20.1c-.23 1.1-.92 1.35-1.86.84l-5.16-3.75-2.49 2.4c-.27.27-.5.5-1.04.5l.38-5.28 9.61-8.66c.42-.37-.1-.58-.65-.24L5.52 13.38.42 11.8c-1.11-.36-1.12-1.11.23-1.65L20.05 2.7c.9-.34 1.89.21 1.69.64Z"/></svg></a>
+        <a href="/blog/atom.xml" aria-label="订阅 Atom" title="订阅 Atom"><svg width="18" height="18" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="19" r="2.3"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></a>
+      </div>
+    </div>
+    <div class="bar">
+      <nav aria-label="主导航">
+        <a href="/blog/">首页</a>
+        <a href="/blog/archives/">归档</a>
+        <a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a>
+      </nav>
+      <form role="search" action="/blog/search/" method="get">
+        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+        <input name="q" type="search" aria-label="搜索文章" placeholder="搜索文章" maxlength="100">
+      </form>
+    </div>
+  </header>
+  <main id="main">
+<article class="entry">
+  <h1>统计学基础与 R-4</h1>
+  <div class="dateline"><time>2017-09-28</time>　1212 字　约 5 分钟阅读</div>
+  <div class="prose"><h2 id="写在前面">写在前面</h2>
+<p>入门生物信息，所有人都绕不开统计基础知识和相关实现方式。本章我们将简要介绍统计学相关基础知识以及如何使用 R 语言进行简单地计算和分析。</p>
+<h2 id="第四节-相关性分析">第四节 相关性分析</h2>
+<p>本节提到的相关性分析和后面会提到的 t-test, ANOVA 以及回归分析等被称为参数检验，这些检验在进行时我们常默认数据符合一定前提条件，如符合正态分布和方差相等等。当样本数量大于 30 时，根据中心极限定理，我们通常认为数据符合正态分布；在进行 t-test 和 ANOVA 分析时，还需要满足样本方差相等。</p>
+<p>在进行各种检验之前需要初步检验数据是否符合某种检验的前提条件，如果不符合则应该考虑使用非参数检验或其他方法。</p>
+<h3 id="正态分布评估">正态分布评估</h3>
+<p>在评估数据集是否符合正态分布时通常会采用** Shapiro-Wilk’s test <strong>和</strong>图示 (Q-Q plot) **结合的方法。使用 Q-Q plot(quantile-quantile plot) 的结果较直观，使用 Shapiro-Wilk’s test 显著性检验的方法更准确（相对而言）。</p>
+<p>Shapiro-Wilk’s test 结果受样本量的影响非常大，当样本量很大时即便数据符合正态分布也容易出现 p 值很小进而拒绝原假设的情况（该检验原假设是样本来自于正态分布）。样本量很小时即便真实数据不 s 是来自正态分布，也可能接受原假设。</p>
+<p>这里试举一例</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 分别随机生成两组二项分布和指数分布随机数</span>
+</span></span><span style="display:flex"><span><span style="color:#06287e">set.seed</span>(<span style="color:#40a070">90</span>)
+</span></span><span style="display:flex"><span>x <span style="color:#666">&lt;-</span> <span style="color:#06287e">rbinom</span>(<span style="color:#40a070">15</span>,<span style="color:#40a070">8</span>,<span style="color:#40a070">0.7</span>)
+</span></span><span style="display:flex"><span>y <span style="color:#666">&lt;-</span> <span style="color:#06287e">rexp</span>(<span style="color:#40a070">15</span>,<span style="color:#40a070">0.5</span>)
+</span></span><span style="display:flex"><span><span style="color:#06287e">shapiro.test</span>(x)
+</span></span><span style="display:flex"><span><span style="color:#06287e">shapiro.test</span>(y)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 	Shapiro-Wilk normality test</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># data:  x</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># W = 0.95996, p-value = 0.6917</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 	Shapiro-Wilk normality test</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># data:  y</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># W = 0.96168, p-value = 0.7216</span>
+</span></span></code></pre></div><p>可以发现，即便我们生成的两个样本都不是正态分布，但是检验的结果仍然没有拒绝原假设（没有拒绝不等于接受原假设）。好在 R 中该函数限制检测的样本个数是 3 到 5000。因此，同时结合图像来分析还是很必要的。</p>
+<p>一般使用 Q-Q plot 来检验是否符合正态分布，R 中默认的函数是<code>qqnorm()</code>；ggplot2 中可以使用函数<code>qplot()</code>；qqpubr 包是基于 ggplot2 二次开发的简易升级版，操作更加友好，可以使用函数<code>ggqqplot()</code>。</p>
+<p>下面利用生成的数据绘图。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 生成符合正态分布的一组数据并绘图</span>
+</span></span><span style="display:flex"><span>z <span style="color:#666">&lt;-</span> <span style="color:#06287e">rnorm</span>(<span style="color:#40a070">50</span>)
+</span></span><span style="display:flex"><span><span style="color:#06287e">qqnorm</span>(z)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#06287e">library</span>(ggplot2)
+</span></span><span style="display:flex"><span><span style="color:#06287e">qplot</span>(sample<span style="color:#666">=</span>z)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#06287e">library</span>(ggpubr)
+</span></span><span style="display:flex"><span><span style="color:#06287e">ggqqplot</span>(z)
+</span></span></code></pre></div><a class="image-link" href="/blog/2017-09-28-RandStatistics4/177622-4da7c71e080a6051.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-09-28-RandStatistics4/177622-4da7c71e080a6051.png" width="1344" height="960" alt="" loading="lazy" decoding="async"></a><a class="image-link" href="/blog/2017-09-28-RandStatistics4/177622-10a1b4a666a7639c.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-09-28-RandStatistics4/177622-10a1b4a666a7639c.png" width="1344" height="960" alt="" loading="lazy" decoding="async"></a><a class="image-link" href="/blog/2017-09-28-RandStatistics4/177622-070396a40b05c2c7.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-09-28-RandStatistics4/177622-070396a40b05c2c7.png" width="1344" height="960" alt="" loading="lazy" decoding="async"></a><h3 id="相关性分析">相关性分析</h3>
+<p>**Pearson **相关系数、**Spearman **相关系数、**Kendall **相关系数都可以用来表示变量之间的相关性，一般情况使用 pearson 相关系数更多，如果明确样本不符合正态分布可以使用 kendall 或者 spearman 相关系数。这三种相关系数都可以通过<code>cor()</code>函数来进行计算，下面通过 R 已有数据集 cars，查看汽车车速和刹车距离之间的相关性。</p>
+<p>pearson 相关系数计算公式</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>m</mi><mi>x</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><msub><mi>m</mi><mi>y</mi></msub><mo stretchy="false">)</mo></mrow></mrow><msqrt><mrow><mo>∑</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>m</mi><mi>x</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mo>∑</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><msub><mi>m</mi><mi>y</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">
+r = \frac{\sum{(x-m_x)(y-m_y)}}{\sqrt{\sum{(x-m_x)^2}\sum{(y-m_y)^2}}}
+</annotation></semantics></math></span><p>其中 m 表示均值。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#06287e">cor</span>(cars, method <span style="color:#666">=</span> <span style="color:#4070a0">&#34;pearson&#34;</span>)
+</span></span></code></pre></div><h3 id="相关性可视化展示">相关性可视化展示</h3>
+<p>可以使用散点图进行两个变量之间的相关性展示。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#06287e">plot</span>(cars)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#06287e">ggplot</span>(cars, <span style="color:#06287e">aes</span>(x<span style="color:#666">=</span>speed, y<span style="color:#666">=</span>dist))<span style="color:#666">+</span> <span style="color:#06287e">geom_point</span>()
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#06287e">ggscatter</span>(cars,x<span style="color:#666">=</span><span style="color:#4070a0">&#34;speed&#34;</span>, y<span style="color:#666">=</span><span style="color:#4070a0">&#34;dist&#34;</span>,\
+</span></span><span style="display:flex"><span>add <span style="color:#666">=</span> <span style="color:#4070a0">&#34;reg.line&#34;</span>, conf.int <span style="color:#666">=</span> <span style="color:#007020">T</span>,cor.coef <span style="color:#666">=</span> <span style="color:#007020">T</span>)
+</span></span></code></pre></div><a class="image-link" href="/blog/2017-09-28-RandStatistics4/177622-0a73ed3d2cebf25a.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-09-28-RandStatistics4/177622-0a73ed3d2cebf25a.png" width="1344" height="960" alt="" loading="lazy" decoding="async"></a><a class="image-link" href="/blog/2017-09-28-RandStatistics4/177622-54c56f6836e2f6cb.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-09-28-RandStatistics4/177622-54c56f6836e2f6cb.png" width="1344" height="960" alt="" loading="lazy" decoding="async"></a><a class="image-link" href="/blog/2017-09-28-RandStatistics4/177622-1ced85e93c079709.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-09-28-RandStatistics4/177622-1ced85e93c079709.png" width="1344" height="960" alt="" loading="lazy" decoding="async"></a><h3 id="pearson-相关性检验">Pearson 相关性检验</h3>
+<p>前面我们只是计算了两个变量之间的相关性，还应该对相关进行显著性检验。原假设为变量之间没有相关性，使用函数为<code>cor.test()</code></p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#06287e">cor.test</span>(cars<span style="color:#666">$</span>speed,cars<span style="color:#666">$</span>dist,\
+</span></span><span style="display:flex"><span>alternative <span style="color:#666">=</span> <span style="color:#4070a0">&#34;two.side&#34;</span>, method <span style="color:#666">=</span> <span style="color:#4070a0">&#34;pearson&#34;</span>)
+</span></span></code></pre></div><p>统计结果中，t 表示 t 检验统计量，df 表示自由度，pvalue 是 t 检验的显著性水平，conf.int 表示 95%的置信区间，sample estimates 是相关系数。相关系数越接近-1 表示负相关，接近 1 表示正相关。</p>
+<hr>
+<p><strong>本文作者</strong>：思考问题的熊</p>
+<p><strong>版权声明</strong>：本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by-nc-nd/4.0">知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议 (CC BY-NC-ND 4.0)</a>
+ 进行许可。</p>
+<p>如果你对这篇文章感兴趣，欢迎通过邮箱订阅我的 <strong>「熊言熊语」会员通讯</strong>，我将第一时间与你分享<strong>肿瘤生物医药领域最新行业研究进展</strong>和我的<strong>所思所学所想</strong>，<a href="https://newsletter.kaopubear.top/">点此链接</a>
+即可进行免费订阅。</p>
+</div>
+  <div class="meta"><div class="terms">
+  <a href="/blog/UrqlObNL0t/">R</a><a href="/blog/bPxOfgU9YC/">数据科学</a><a href="/blog/Ud1JPVbW1rU/">统计</a>
+</div>
+</div>
+  
+  <div class="neighbors">
+    <a href="/blog/2017-10-01-RandStatistics5/"><small>较新一篇</small>统计学基础与 R-5</a>
+    <a href="/blog/2017-09-27-RandStatistics3/"><small>较早一篇</small>统计学基础与 R-3</a>
+  </div>
+  
+</article>
+</main>
+  <footer>
+    <div><a href="/blog/archives/">归档</a><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
+    <p>© 思考问题的熊 · 熊言熊语</p>
+  </footer>
+</div>
+<a class="top" aria-label="回到顶部" href="#top"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 10 4l7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<script>const back=document.querySelector('.top');function showTop(){back.classList.toggle('visible',scrollY>450)}showTop();addEventListener('scroll', showTop, {passive:true});</script>
+</body>
+</html>

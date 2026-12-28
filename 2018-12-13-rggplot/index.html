@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>R 语言可视化之原理概述篇 | 熊言熊语</title>
+  <meta name="description" content="整体介绍
+一张统计图形就是从数据到几何对象 (geometric object, 缩写为 geom, 包括点、线、条形等）的图形属性 (aesthetic attributes, 缩写为 aes, 包括颜色、形状、大小等）的一个映射。此外，图形中还可能包含数据的统计变换 (statistical transformation, 缩写为 stats), 最后绘制在某个特定的坐标系 (coordinate system, 缩写为 coord) 中，而分面 (facet, 指将绘图窗口划分为若干个子窗口）则可以用来生成数据中不同子集的图形。">
+  
+  <link rel="canonical" href="https://kaopubear.top/blog/2018-12-13-rggplot/">
+  <link rel="icon" href="/blog/favicon.ico">
+  <link rel="alternate" type="application/atom+xml" title="熊言熊语" href="/blog/atom.xml">
+  <link rel="stylesheet" href="/blog/katex/katex.min.css">
+  <link rel="stylesheet" href="/blog/site.min.b3f40788bf169fa1b0b2aa28f0568ce6f619e076fd31ade64c56c0f7dad5b041.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<div class="paper">
+  <header>
+    <div class="intro">
+      <div>
+        <a class="brand" href="/blog/">熊言熊语</a>
+        <p>很高兴和你相遇<br>这里正在记录我的所思所学<br>订阅<a href="https://newsletter.kaopubear.top/" rel="noopener" target="_blank">免费邮件通讯</a>接收最新内容</p>
+      </div>
+      <div class="social">
+        <a href="https://t.me/kaopubear" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M21.74 3.34 18.6 20.1c-.23 1.1-.92 1.35-1.86.84l-5.16-3.75-2.49 2.4c-.27.27-.5.5-1.04.5l.38-5.28 9.61-8.66c.42-.37-.1-.58-.65-.24L5.52 13.38.42 11.8c-1.11-.36-1.12-1.11.23-1.65L20.05 2.7c.9-.34 1.89.21 1.69.64Z"/></svg></a>
+        <a href="/blog/atom.xml" aria-label="订阅 Atom" title="订阅 Atom"><svg width="18" height="18" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="19" r="2.3"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></a>
+      </div>
+    </div>
+    <div class="bar">
+      <nav aria-label="主导航">
+        <a href="/blog/">首页</a>
+        <a href="/blog/archives/">归档</a>
+        <a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a>
+      </nav>
+      <form role="search" action="/blog/search/" method="get">
+        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+        <input name="q" type="search" aria-label="搜索文章" placeholder="搜索文章" maxlength="100">
+      </form>
+    </div>
+  </header>
+  <main id="main">
+<article class="entry">
+  <h1>R 语言可视化之原理概述篇</h1>
+  <div class="dateline"><time>2018-12-13</time>　2368 字　约 11 分钟阅读</div>
+  <div class="prose"><h2 id="整体介绍">整体介绍</h2>
+<blockquote>
+<p>一张统计图形就是从数据到几何对象 (geometric object, 缩写为 geom, 包括点、线、条形等）的图形属性 (aesthetic attributes, 缩写为 aes, 包括颜色、形状、大小等）的一个映射。此外，图形中还可能包含数据的统计变换 (statistical transformation, 缩写为 stats), 最后绘制在某个特定的坐标系 (coordinate system, 缩写为 coord) 中，而分面 (facet, 指将绘图窗口划分为若干个子窗口）则可以用来生成数据中不同子集的图形。</p>
+</blockquote>
+<h3 id="要素">要素</h3>
+<ul>
+<li>数据 (data)</li>
+<li>映射 (mapping): 建立数据与图形元素的关系</li>
+<li>几何对象 (geom)：对数据的渲染和展示</li>
+<li>统计变换 (stats)</li>
+<li>标度 (scale)</li>
+<li>坐标系 (coord)</li>
+<li>分面 (facet)</li>
+<li>主题 (theme)</li>
+</ul>
+<p>两两之间通过<code>+</code>以图层（layer）形式叠加。</p>
+<p><strong>ggplot2</strong> is a powerful and a flexible <strong>R package</strong>, implemented by <strong>Hadley Wickham</strong>, for producing elegant graphics.</p>
+<p>The concept behind ggplot2 divides plot into three different fundamental parts: <strong>Plot = data + Aesthetics + Geometry</strong>.</p>
+<p>The principal components of every plot can be defined as follow:</p>
+<ul>
+<li><strong>data</strong> is a data frame （数据分组时必须根据行，而不能根据列）</li>
+<li><strong>Aesthetics</strong> is used to indicate x and y variables. It can also be used to control the <strong>color</strong>, the <strong>size</strong> or the <strong>shape</strong> of points, the height of bars, etc….. （映射过程，数据关联到图形，分组）</li>
+<li><strong>Geometry</strong> defines the type of graphics (<strong>histogram</strong>, <strong>box plot</strong>, <strong>line plot</strong>, <strong>density plot</strong>, <strong>dot plot</strong>, ….)</li>
+</ul>
+<p>There are two major functions in <strong>ggplot2</strong> package: <strong>qplot()</strong> and <strong>ggplot()</strong> functions.</p>
+<ul>
+<li><strong>qplot()</strong> stands for quick plot, which can be used to produce easily simple plots.</li>
+<li><strong>ggplot()</strong> function is more flexible and robust than <strong>qplot</strong> for building a plot piece by piece.</li>
+</ul>
+<h3 id="映射">映射</h3>
+<ul>
+<li>颜色类：color（颜色或边框）、fill（填充）和 alpha（透明度）</li>
+<li>形状类：linetype（线型）、size（点大小或线宽度）和 shape（形状）</li>
+<li>位置类：x, y, xmin, xmax, ymin, ymax, xend, yend</li>
+<li>特殊类：group 和 order；字符串映射</li>
+</ul>
+<p>通常基础布局可以写在 ggplot 中，特有的映射信息写在特有的图层中，非动态值要写在映射的外部。如下则是一种通用的作图格式。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#06287e">ggplot</span>(data <span style="color:#666">=</span> <span style="color:#666">&lt;</span>DATA<span style="color:#666">&gt;</span>, mapping <span style="color:#666">=</span> <span style="color:#06287e">aes</span>(<span style="color:#666">&lt;</span>MAPPINGS<span style="color:#666">&gt;</span>)) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#666">&lt;</span>GEOM_FUNCTION<span style="color:#666">&gt;</span>(mapping <span style="color:#666">=</span> <span style="color:#06287e">aes</span>(<span style="color:#666">&lt;</span>MAPPINGS<span style="color:#666">&gt;</span>))
+</span></span></code></pre></div><h3 id="分组">分组</h3>
+<p>几何对象如果对应的多个观测值的统计结果（群组几何对象），通常需要进行分组，<code>group =</code>会默认将绘图中使用的离散性变量为数据进行分组。</p>
+<p>有时候我们需要绘制基因的表达谱然后还需要加一条拟合单个基因表达值的线出来。这个时候其实就是在两个图层使用两个不同的分组策略。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-R" data-lang="R"><span style="display:flex"><span>p<span style="color:#666">&lt;-</span><span style="color:#06287e">ggplot</span>(data <span style="color:#666">=</span> dexp, <span style="color:#06287e">aes</span>(x <span style="color:#666">=</span> Sample, y <span style="color:#666">=</span> Expression))
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">geom_line</span>(<span style="color:#06287e">aes</span>(group <span style="color:#666">=</span> Gene, color <span style="color:#666">=</span> Gene)) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#06287e">geom_smooth</span>(<span style="color:#06287e">aes</span>(group <span style="color:#666">=</span> <span style="color:#40a070">1</span>))
+</span></span></code></pre></div><h3 id="分面">分面</h3>
+<p>很多图都是将不同的 group 画在不同的小图中，这种操作模式就叫做分面。主要涉及到如下两个函数。</p>
+<p><code>facet_wrap</code> 和 <code>facet_grid</code></p>
+<p>首先是 facet_wrap（只能针对一个变量进行分面）</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#06287e">facet_wrap</span>(facets, nrow <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">NULL</span>, ncol <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">NULL</span>, scales <span style="color:#666">=</span> <span style="color:#4070a0">&#34;fixed&#34;</span>,
+</span></span><span style="display:flex"><span>           shrink <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">TRUE</span>, labeller <span style="color:#666">=</span> <span style="color:#4070a0">&#34;label_value&#34;</span>, as.table <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">TRUE</span>,
+</span></span><span style="display:flex"><span>           <span style="color:#007020;font-weight:bold">switch</span> <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">NULL</span>, drop <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">TRUE</span>, dir <span style="color:#666">=</span> <span style="color:#4070a0">&#34;h&#34;</span>, strip.position <span style="color:#666">=</span> <span style="color:#4070a0">&#34;top&#34;</span>)
+</span></span></code></pre></div><p><strong>重要参数：</strong></p>
+<ul>
+<li>facets: 分面参数如 <code>~Group</code>，表示用 Group 变量进行数据分面</li>
+<li>nrow: 绘制图形的行数</li>
+<li>ncol: 绘制图形的列数，一般 nrow/ncol 只设定一个</li>
+<li>scales：
+<ul>
+<li>fixed，小图均使用统一坐标</li>
+<li>free，每个小图按照各自数据范围自由调整坐标</li>
+<li>free_x，自由调整 x 轴刻度范围</li>
+<li>free_y，为自由调整 y 轴刻度范围</li>
+</ul>
+</li>
+</ul>
+<p>facet_grid（可以针对两个变量进行非面）</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-R" data-lang="R"><span style="display:flex"><span><span style="color:#06287e">facet_grid</span>(facets, margins <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">FALSE</span>, scales <span style="color:#666">=</span> <span style="color:#4070a0">&#34;fixed&#34;</span>, space <span style="color:#666">=</span> <span style="color:#4070a0">&#34;fixed&#34;</span>,
+</span></span><span style="display:flex"><span>           shrink <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">TRUE</span>, labeller <span style="color:#666">=</span> <span style="color:#4070a0">&#34;label_value&#34;</span>, as.table <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">TRUE</span>,
+</span></span><span style="display:flex"><span>           <span style="color:#007020;font-weight:bold">switch</span> <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">NULL</span>, drop <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">TRUE</span>)
+</span></span></code></pre></div><p>与 facet_wrap 不同的参数：</p>
+<ul>
+<li>facets: 应用两个标准分面，如 <code>Gene ~ Group</code>, 基因分行，group 分列</li>
+<li>margins: Ture，包含所有数据的组</li>
+<li>space: 每张小图的坐标宽度，值同 scales</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">##分面</span>
+</span></span><span style="display:flex"><span>p<span style="color:#666">&lt;-</span><span style="color:#06287e">ggplot</span>(data <span style="color:#666">=</span> dexp, <span style="color:#06287e">aes</span>(x <span style="color:#666">=</span> Sample, y <span style="color:#666">=</span> Expression))
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">geom_point</span>() <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#06287e">facet_wrap</span>(<span style="color:#666">~</span>Gene, scales <span style="color:#666">=</span> <span style="color:#4070a0">&#34;free_x&#34;</span>, nrow <span style="color:#666">=</span> <span style="color:#40a070">5</span>)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>dexp_small<span style="color:#666">&lt;-</span><span style="color:#06287e">filter</span>(dexp, Gene <span style="color:#666">%in%</span> <span style="color:#06287e">paste</span>(<span style="color:#4070a0">&#34;G&#34;</span>, <span style="color:#40a070">1</span><span style="color:#666">:</span><span style="color:#40a070">9</span>, sep <span style="color:#666">=</span> <span style="color:#4070a0">&#34;&#34;</span>))
+</span></span><span style="display:flex"><span>ps<span style="color:#666">&lt;-</span><span style="color:#06287e">ggplot</span>(data <span style="color:#666">=</span> dexp_small, <span style="color:#06287e">aes</span>(x <span style="color:#666">=</span> Sample, y <span style="color:#666">=</span> Expression))
+</span></span><span style="display:flex"><span>ps <span style="color:#666">+</span> <span style="color:#06287e">geom_point</span>(<span style="color:#06287e">aes</span>(color <span style="color:#666">=</span> Length)) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#06287e">facet_grid</span>(Gene <span style="color:#666">~</span> Group, scales <span style="color:#666">=</span> <span style="color:#4070a0">&#34;free&#34;</span>, margins <span style="color:#666">=</span> <span style="color:#007020">T</span>,
+</span></span><span style="display:flex"><span>             space <span style="color:#666">=</span> <span style="color:#4070a0">&#34;free&#34;</span>)
+</span></span></code></pre></div><h3 id="统计变换">统计变换</h3>
+<p>统计变化其实在每一个集合对象中都是存在的，只是有些默认到我们通常并不会察觉。每种几何对象都对应一种统计变换，每种统计变换都默认对应一种集合对象，比如直方图是 bin，散点图是 identity。</p>
+<p>ggplot 中和统计变换相关的函数</p>
+<a class="image-link" href="/blog/2018-12-13-rggplot/177622-ed88235b85794911.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2018-12-13-rggplot/177622-ed88235b85794911.png" width="868" height="380" alt="" loading="lazy" decoding="async"></a><p>我们常用的画图方式先确定展示方式再进行统计变换，其实也可以先进行统计变换，再确定展示方式。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-R" data-lang="R"><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#geom_histogram(</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#  stat = &#34;bin&#34;,     #数据的统计方式：按窗口统计</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#  binwidth = NULL,  #窗口大小</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#  bins = NULL,      #分成多少个窗口</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#  mapping = NULL,   #y 轴是什么，数目。.count.. 密度。.density..</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#)</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 以下两种方法等价</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>p1 <span style="color:#666">+</span> <span style="color:#06287e">geom_histogram</span>(binwidth <span style="color:#666">=</span> <span style="color:#40a070">200</span>,<span style="color:#06287e">aes</span>(x <span style="color:#666">=</span> Length, y <span style="color:#666">=</span> ..count..))
+</span></span><span style="display:flex"><span>p1 <span style="color:#666">+</span> <span style="color:#06287e">stat_bin</span>(binwidth <span style="color:#666">=</span> <span style="color:#40a070">200</span>, <span style="color:#06287e">aes</span>(x <span style="color:#666">=</span> Length, y <span style="color:#666">=</span> ..count..))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 我们需要展示出某个变量的某种统计特征的时候，需要用到统计变换，生成变量的名字必须用点号围起来。</span>
+</span></span></code></pre></div><p>对待单变量数据，如果是离散性变量可以使用 <code>stat_count</code> 计数，如果是连续性变量可以使用 <code>stat_bin</code> 。</p>
+<h3 id="常用简单图形">常用简单图形</h3>
+<p>双变量无统计变换</p>
+<ul>
+<li>geom_point: 散点图</li>
+<li>geom_bar: 条形图</li>
+<li>geom_line: 折线图（需指定分组信息）</li>
+<li>geom_area: 面积图</li>
+<li>geom_text: 添加标签</li>
+</ul>
+<p>位置调整参数</p>
+<ul>
+<li>stack 图形元素堆叠</li>
+<li>dodge 图形并排放置</li>
+<li>fill 堆叠图形元素并将高度标准化</li>
+<li>identity 不做调整</li>
+<li>jitter 避免点重合</li>
+</ul>
+<h3 id="查看具体数据">查看具体数据</h3>
+<p><code>ggplot_build()</code></p>
+<h3 id="标度-scale">标度 scale</h3>
+<p>什么是标度</p>
+<blockquote>
+<p>Scales control the details of how data values are translated to visual properties. Override the default scales to tweak details like the axis labels or legend keys, or to use a completely different translation from data to aesthetic.</p>
+</blockquote>
+<p>标度控制控制数据到图形属性的映射，将数据转换为颜色位置和大小，并且提供坐标轴和图例（引导元素）信息。</p>
+<p><strong>标尺函数</strong>：<code>scale_图形属性_标尺名称</code></p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">图形属性</th>
+					<th style="text-align: left">离散型（因子、字符、逻辑值）</th>
+					<th style="text-align: left">连续型（数值）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">颜色 (color) 和 (fill) 填充</td>
+					<td style="text-align: left">hue/brewer/grey/identity/manual</td>
+					<td style="text-align: left">gradient/gradient2/gradientn</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">位置 (position)(x,y)</td>
+					<td style="text-align: left">discrete</td>
+					<td style="text-align: left">continuous/date</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">形状 (shape)</td>
+					<td style="text-align: left">shape/identity/manual</td>
+					<td style="text-align: left"></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">线条类型 (line type)</td>
+					<td style="text-align: left">linetype/identity/manual</td>
+					<td style="text-align: left"></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">大小 (size)</td>
+					<td style="text-align: left">identity/manual</td>
+					<td style="text-align: left">size</td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-R" data-lang="R"><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#name: 修改引导元素名称</span>
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">scale_x_discrete</span>(name <span style="color:#666">=</span> <span style="color:#4070a0">&#34;Sample Name&#34;</span>) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#06287e">scale_y_continuous</span>(name <span style="color:#666">=</span> <span style="color:#4070a0">&#34;Gene Expression&#34;</span>) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#06287e">scale_color_hue</span>(name <span style="color:#666">=</span> <span style="color:#4070a0">&#34;Gene Name&#34;</span>) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#06287e">scale_size_continuous</span>(name <span style="color:#666">=</span> <span style="color:#4070a0">&#34;Gene length&#34;</span>)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">labs</span>(x <span style="color:#666">=</span> <span style="color:#4070a0">&#34;Sample Name&#34;</span>, y <span style="color:#666">=</span> <span style="color:#4070a0">&#34;Gene Expression&#34;</span>,
+</span></span><span style="display:flex"><span>         color <span style="color:#666">=</span> <span style="color:#4070a0">&#34;Gene Name&#34;</span>, size <span style="color:#666">=</span> <span style="color:#4070a0">&#34;Gene Length&#34;</span>)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#limits: 设定标度定义域</span>
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">scale_x_discrete</span>(limits <span style="color:#666">=</span> <span style="color:#06287e">c</span>(<span style="color:#4070a0">&#34;S1&#34;</span>, <span style="color:#4070a0">&#34;S3&#34;</span>, <span style="color:#4070a0">&#34;S5&#34;</span>)) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#06287e">scale_y_continuous</span>(limits <span style="color:#666">=</span> <span style="color:#06287e">c</span>(<span style="color:#40a070">0</span>, <span style="color:#40a070">1500</span>))
+</span></span><span style="display:flex"><span>  <span style="color:#06287e">scale_color_hue</span>(limits <span style="color:#666">=</span> <span style="color:#06287e">c</span>(<span style="color:#4070a0">&#34;G1&#34;</span>, <span style="color:#4070a0">&#34;G3&#34;</span>, <span style="color:#4070a0">&#34;G5&#34;</span>)) <span style="color:#60a0b0;font-style:italic">#限制颜色</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 指定取值范围和显示样本</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 下面和上面等同</span>
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">xlim</span>(<span style="color:#4070a0">&#34;S1&#34;</span>, <span style="color:#4070a0">&#34;S3&#34;</span>, <span style="color:#4070a0">&#34;S5&#34;</span>)
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">ylim</span>(<span style="color:#40a070">0</span>, <span style="color:#40a070">1500</span>)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#breaks: 设置引导元素的刻度</span>
+</span></span><span style="display:flex"><span>limits <span style="color:#666">&lt;-</span> p <span style="color:#666">+</span> <span style="color:#06287e">scale_x_discrete</span>(limits <span style="color:#666">=</span> <span style="color:#06287e">c</span>(<span style="color:#4070a0">&#34;S1&#34;</span>, <span style="color:#4070a0">&#34;S3&#34;</span>, <span style="color:#4070a0">&#34;S5&#34;</span>))
+</span></span><span style="display:flex"><span>breaks <span style="color:#666">&lt;-</span> p <span style="color:#666">+</span> <span style="color:#06287e">scale_x_discrete</span>(breaks <span style="color:#666">=</span> <span style="color:#06287e">c</span>(<span style="color:#4070a0">&#34;S1&#34;</span>, <span style="color:#4070a0">&#34;S3&#34;</span>, <span style="color:#4070a0">&#34;S5&#34;</span>))
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># breaks 都显示但是坐标轴只显示</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># limits 只显示</span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#grid.arrange(limits, breaks, ncol = 2)</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">scale_y_continuous</span>(breaks <span style="color:#666">=</span> <span style="color:#06287e">seq</span>(<span style="color:#40a070">0</span>,<span style="color:#40a070">2000</span>, <span style="color:#40a070">200</span>)) <span style="color:#60a0b0;font-style:italic">#200 换刻度</span>
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">scale_x_discrete</span>(labels <span style="color:#666">=</span> <span style="color:#06287e">paste</span>(<span style="color:#4070a0">&#34;Sample&#34;</span>, <span style="color:#40a070">1</span><span style="color:#666">:</span><span style="color:#40a070">9</span>, sep <span style="color:#666">=</span> <span style="color:#4070a0">&#34;&#34;</span>)) <span style="color:#60a0b0;font-style:italic"># 改标签</span>
+</span></span><span style="display:flex"><span><span style="color:#06287e">library</span>(scales)
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 改变 Y 轴标签</span>
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">scale_y_continuous</span>(labels <span style="color:#666">=</span> scientific) <span style="color:#60a0b0;font-style:italic">#comma, percent, dollar, and scientific</span>
+</span></span></code></pre></div><h3 id="坐标系">坐标系</h3>
+<p>支持的坐标系内容如下：</p>
+<table>
+	<thead>
+			<tr>
+					<th>坐标系</th>
+					<th style="text-align: right">描述</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>cartesian</td>
+					<td style="text-align: right">笛卡尔坐标系</td>
+			</tr>
+			<tr>
+					<td>equal</td>
+					<td style="text-align: right">同尺度笛卡尔坐标系</td>
+			</tr>
+			<tr>
+					<td>flip</td>
+					<td style="text-align: right">翻转笛卡尔坐标系</td>
+			</tr>
+			<tr>
+					<td>trans</td>
+					<td style="text-align: right">变换笛卡尔坐标系</td>
+			</tr>
+			<tr>
+					<td>polar</td>
+					<td style="text-align: right">极坐标</td>
+			</tr>
+			<tr>
+					<td>map</td>
+					<td style="text-align: right">地图投影</td>
+			</tr>
+	</tbody>
+</table>
+<p>同尺度坐标系让 X 和 Y 轴比例一致，<code>coord_equal(ratio = 1)</code> 用来调整比例。</p>
+<p>翻转坐标系：<code>coord_flip()</code>，x 随 y 的变化趋势。</p>
+<h3 id="标度和坐标系范围的不同">标度和坐标系范围的不同</h3>
+<p><code>coord_cartesian(xlim = c(0, 1000), ylim = c(0, 1000))</code><br>
+标度设置范围：剔除范围外数据，再统计绘图<br>
+坐标系设置范围：仍使用所有数据统计变换 ，<strong>相当于对图形的局部放大</strong>。</p>
+<h3 id="主题设置与美化">主题设置与美化</h3>
+<p>ggplot 内置 9 个主题，其中 bw，light 和 classic 是科研常用主题。</p>
+<p>全局设置主题：<code>theme_set(theme_bw)</code></p>
+<p>处理设置全局的主题，还可以定制图中的某些元素，比如文本直线和矩形元素的边框颜色填充颜色</p>
+<a class="image-link" href="/blog/2018-12-13-rggplot/177622-3d5737da2026073e.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2018-12-13-rggplot/177622-3d5737da2026073e.png" width="1458" height="546" alt="" loading="lazy" decoding="async"></a><div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 修改标题 大小和居中</span>
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">labs</span>(title <span style="color:#666">=</span> <span style="color:#4070a0">&#34;Density distribution&#34;</span>) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#06287e">theme</span>(plot.title <span style="color:#666">=</span> <span style="color:#06287e">element_text</span>(size <span style="color:#666">=</span> <span style="color:#40a070">20</span>, hjust <span style="color:#666">=</span> <span style="color:#40a070">0.5</span>))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># x 标题斜体</span>
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">labs</span>(x <span style="color:#666">=</span> <span style="color:#4070a0">&#34;expression&#34;</span>) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>    <span style="color:#06287e">theme</span>(axis.title <span style="color:#666">=</span> <span style="color:#06287e">element_text</span>(face <span style="color:#666">=</span> <span style="color:#4070a0">&#34;italic&#34;</span>),
+</span></span><span style="display:flex"><span>          axis.text.x <span style="color:#666">=</span><span style="color:#06287e">element_text</span>(angle <span style="color:#666">=</span> <span style="color:#40a070">45</span>, vjust <span style="color:#666">=</span> <span style="color:#40a070">0.5</span>))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 修改图例、</span>
+</span></span><span style="display:flex"><span>p <span style="color:#666">+</span> <span style="color:#06287e">theme</span>(legend.position <span style="color:#666">=</span> <span style="color:#06287e">c</span>(<span style="color:#40a070">0.9</span>,<span style="color:#40a070">0.7</span>),legend.background <span style="color:#666">=</span> <span style="color:#06287e">element_rect</span>(fill <span style="color:#666">=</span> <span style="color:#4070a0">&#34;gray&#34;</span>))
+</span></span></code></pre></div><h3 id="一页多图">一页多图</h3>
+<p>使用包 <strong>gridExtra</strong> 即可实现复杂布局。</p>
+<h3 id="终极总结">终极总结</h3>
+<p>完整的 ggplot 如下所示有 7 个参数，但是通常不需要我们全部添加进去，必须的是 data, mappings 和 geom function。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-R" data-lang="R"><span style="display:flex"><span><span style="color:#06287e">ggplot</span>(data <span style="color:#666">=</span> <span style="color:#666">&lt;</span>DATA<span style="color:#666">&gt;</span>) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#666">&lt;</span>GEOM_FUNCTION<span style="color:#666">&gt;</span>(
+</span></span><span style="display:flex"><span>     mapping <span style="color:#666">=</span> <span style="color:#06287e">aes</span>(<span style="color:#666">&lt;</span>MAPPINGS<span style="color:#666">&gt;</span>),
+</span></span><span style="display:flex"><span>     stat <span style="color:#666">=</span> <span style="color:#666">&lt;</span>STAT<span style="color:#666">&gt;</span>,
+</span></span><span style="display:flex"><span>     position <span style="color:#666">=</span> <span style="color:#666">&lt;</span>POSITION<span style="color:#666">&gt;</span>
+</span></span><span style="display:flex"><span>  ) <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#666">&lt;</span>COORDINATE_FUNCTION<span style="color:#666">&gt;</span> <span style="color:#666">+</span>
+</span></span><span style="display:flex"><span>  <span style="color:#666">&lt;</span>FACET_FUNCTION<span style="color:#666">&gt;</span>
+</span></span></code></pre></div><p>完整的画图思路如下</p>
+<p>数据导入并进行转换</p>
+<a class="image-link" href="/blog/2018-12-13-rggplot/177622-fde5a6cd48332240.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2018-12-13-rggplot/177622-fde5a6cd48332240.png" width="2800" height="840" alt="" loading="lazy" decoding="async"></a><p>选择几何对象展示数据中的变量</p>
+<a class="image-link" href="/blog/2018-12-13-rggplot/177622-c006714aa97983d6.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2018-12-13-rggplot/177622-c006714aa97983d6.png" width="2800" height="812" alt="" loading="lazy" decoding="async"></a><p>选择合适的坐标系放置几何图形</p>
+<a class="image-link" href="/blog/2018-12-13-rggplot/177622-dc825880f9f51c07.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2018-12-13-rggplot/177622-dc825880f9f51c07.png" width="2800" height="1114" alt="" loading="lazy" decoding="async"></a><a class="image-link" href="/blog/2018-12-13-rggplot/177622-70ff11fdfa261e2c.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2018-12-13-rggplot/177622-70ff11fdfa261e2c.png" width="1213" height="938" alt="" loading="lazy" decoding="async"></a><a class="image-link" href="/blog/2018-12-13-rggplot/177622-16a57a7ccfba6fe4.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2018-12-13-rggplot/177622-16a57a7ccfba6fe4.png" width="1213" height="931" alt="" loading="lazy" decoding="async"></a><p><strong>参考资料</strong><br>
+http://ggplot2.tidyverse.org/<br>
+http://r4ds.had.co.nz/data-visualisation.html</p>
+<hr>
+<p><strong>本文作者</strong>：思考问题的熊</p>
+<p><strong>版权声明</strong>：本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by-nc-nd/4.0">知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议 (CC BY-NC-ND 4.0)</a>
+ 进行许可。</p>
+<p>如果你对这篇文章感兴趣，欢迎通过邮箱订阅我的 <strong>「熊言熊语」会员通讯</strong>，我将第一时间与你分享<strong>肿瘤生物医药领域最新行业研究进展</strong>和我的<strong>所思所学所想</strong>，<a href="https://newsletter.kaopubear.top/">点此链接</a>
+即可进行免费订阅。</p>
+</div>
+  <div class="meta"><div class="terms">
+  <a href="/blog/UrqlObNL0t/">R</a><a href="/blog/bPxOfgU9YC/">数据科学</a>
+</div>
+</div>
+  
+  <div class="neighbors">
+    <a href="/blog/2018-12-14-rggplotexample/"><small>较新一篇</small>R 语言可视化之案例</a>
+    <a href="/blog/2018-12-12-rtidyverse/"><small>较早一篇</small>多快好省用 R 处理数据</a>
+  </div>
+  
+</article>
+</main>
+  <footer>
+    <div><a href="/blog/archives/">归档</a><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
+    <p>© 思考问题的熊 · 熊言熊语</p>
+  </footer>
+</div>
+<a class="top" aria-label="回到顶部" href="#top"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 10 4l7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<script>const back=document.querySelector('.top');function showTop(){back.classList.toggle('visible',scrollY>450)}showTop();addEventListener('scroll', showTop, {passive:true});</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3D 基因组与生物信息 | 熊言熊语</title>
+  <meta name="description" content="重要的 Hi-C 相关文献
+第一篇 Hi-C 文章： Comprehensive Mapping of Long-Range Interactions Reveals Folding Principles of the Human Genome； DOI: 10.1126/science.1181369">
+  
+  <link rel="canonical" href="https://kaopubear.top/blog/2017-08-11-longxing-bioinfo-hic/">
+  <link rel="icon" href="/blog/favicon.ico">
+  <link rel="alternate" type="application/atom+xml" title="熊言熊语" href="/blog/atom.xml">
+  <link rel="stylesheet" href="/blog/katex/katex.min.css">
+  <link rel="stylesheet" href="/blog/site.min.b3f40788bf169fa1b0b2aa28f0568ce6f619e076fd31ade64c56c0f7dad5b041.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<div class="paper">
+  <header>
+    <div class="intro">
+      <div>
+        <a class="brand" href="/blog/">熊言熊语</a>
+        <p>很高兴和你相遇<br>这里正在记录我的所思所学<br>订阅<a href="https://newsletter.kaopubear.top/" rel="noopener" target="_blank">免费邮件通讯</a>接收最新内容</p>
+      </div>
+      <div class="social">
+        <a href="https://t.me/kaopubear" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M21.74 3.34 18.6 20.1c-.23 1.1-.92 1.35-1.86.84l-5.16-3.75-2.49 2.4c-.27.27-.5.5-1.04.5l.38-5.28 9.61-8.66c.42-.37-.1-.58-.65-.24L5.52 13.38.42 11.8c-1.11-.36-1.12-1.11.23-1.65L20.05 2.7c.9-.34 1.89.21 1.69.64Z"/></svg></a>
+        <a href="/blog/atom.xml" aria-label="订阅 Atom" title="订阅 Atom"><svg width="18" height="18" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="19" r="2.3"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></a>
+      </div>
+    </div>
+    <div class="bar">
+      <nav aria-label="主导航">
+        <a href="/blog/">首页</a>
+        <a href="/blog/archives/">归档</a>
+        <a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a>
+      </nav>
+      <form role="search" action="/blog/search/" method="get">
+        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+        <input name="q" type="search" aria-label="搜索文章" placeholder="搜索文章" maxlength="100">
+      </form>
+    </div>
+  </header>
+  <main id="main">
+<article class="entry">
+  <h1>3D 基因组与生物信息</h1>
+  <div class="dateline"><time>2018-08-11</time>　850 字　约 5 分钟阅读</div>
+  <div class="prose"><h2 id="重要的-hi-c-相关文献">重要的 Hi-C 相关文献</h2>
+<p>第一篇 Hi-C 文章： Comprehensive Mapping of Long-Range Interactions Reveals Folding Principles of the Human Genome； DOI: 10.1126/science.1181369</p>
+<p>TAD 提出： Topological Domains in Mammalian Genomes Identified by Analysis of Chromatin Interactions ；doi: 10.1038/nature11082</p>
+<p>高分辨率 Hi-C： A 3D Map of the Human Genome at Kilobase Resolution Reveals Principles of Chromatin Looping <a href="https://doi.org/10.1016/j.cell.2014.11.021">https://doi.org/10.1016/j.cell.2014.11.021</a>
+</p>
+<p>单细胞 Single cell： Hi-C reveals cell-to-cell variability in chromosome structure doi: 10.1038/nature12593；3D structures of individual mammalian genomes studied by single-cell Hi-C doi:10.1038/nature21429</p>
+<p>综述：老师所讲 Hi-C 相关基础知识主要来自于综述 Organization and function of the 3D genome，doi:10.1038/nrg.2016.112</p>
+<h2 id="chromatin-interaction-in-different-resolutions">Chromatin interaction in different resolutions</h2>
+<p>不同分辨率 Hi-C 可以看到的内容不同</p>
+<p>5KB 可以看到各种 loop</p>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/177622-828599c54149be5d.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/177622-828599c54149be5d.png" width="611" height="363" alt="" loading="lazy" decoding="async"></a><p>10KB 可以看到 TAD</p>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/177622-02e99cd9e50fa311.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/177622-02e99cd9e50fa311.png" width="619" height="349" alt="" loading="lazy" decoding="async"></a><p>50kb 可以看到 TAD 之间的关联</p>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/177622-44370d2fbc86ef43.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/177622-44370d2fbc86ef43.png" width="601" height="346" alt="" loading="lazy" decoding="async"></a><p>在整个染色体的水平可以看到染色质的位置分布</p>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/177622-c2baa72eda2f9bb2.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/177622-c2baa72eda2f9bb2.png" width="578" height="384" alt="" loading="lazy" decoding="async"></a><h2 id="什么造成了所谓的-tad">什么造成了所谓的 TAD</h2>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/e556f4a1-7f13-4a38-8943-9dc29cfb9314.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/e556f4a1-7f13-4a38-8943-9dc29cfb9314.png" width="581" height="419" alt="" loading="lazy" decoding="async"></a><h3 id="cohesin-complex">cohesin complex</h3>
+<p>Cohesin is a protein complex that regulates the separation of sister chromatids during cell division, either mitosis or meiosis.</p>
+<p>Cohesins hold sister chromatids together after DNA replication until anaphase when removal of cohesin leads to separation of sister chromatids.</p>
+<h3 id="ctcf-proteins">CTCF proteins</h3>
+<p>转录阻抑物 CTCF</p>
+<p>CTCF 与靶顺序因子的结合可阻断增强子和启动子的相互作用，从而将增强子的活性限制在一定的功能区域</p>
+<p>除了阻断增强子外，CTCF 还可作为染色质屏障阻止异染色质的传播</p>
+<h2 id="predicting-enhancer-promoter-loops-如何预测-epl">Predicting enhancer-promoter loops 如何预测 EPL</h2>
+<h3 id="两种类似的算法">两种类似的算法</h3>
+<p>TargetFinder(Whalen et al. Nat Gen 2016)— an algorithm that uses many functional genomic datasets, including DNase-seq, histone marks, transcription factor (TF) ChIP-seq, gene expression, and DNA methylation data etc.</p>
+<ul>
+<li>
+<p>Enhancer–promoter interactions are encoded by complex genomic signatures on looping chromatin ,doi:10.1038/ng.3539</p>
+</li>
+<li>
+<p>pipeline</p>
+</li>
+</ul>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/177622-368541bebfbdc802.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/177622-368541bebfbdc802.png" width="675" height="900" alt="" loading="lazy" decoding="async"></a><p>RIPPLE (Roy et al. NAR 2016) — Also uses functional genomic datasets for feature extraction.</p>
+<ul>
+<li>A predictive modeling approach for cell line-specific long-range regulatory interactions , <a href="https://doi.org/10.1093/nar/gkv865">https://doi.org/10.1093/nar/gkv865</a>
+</li>
+</ul>
+<p>二者共同的发现</p>
+<ul>
+<li>signals from these functional genomic data are informative to computationally distinguish enhancer-promoter interactions from noninteracting enhancer-promoter pairs.</li>
+</ul>
+<h3 id="pep-只用序列信息来进行分析马坚实验室">PEP 只用序列信息来进行分析（马坚实验室）</h3>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/177622-eb196cce2ead61a9.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/177622-eb196cce2ead61a9.png" width="593" height="424" alt="" loading="lazy" decoding="async"></a><h2 id="hi-c-分析流程">Hi-C 分析流程</h2>
+<p>Analysis methods for studying the 3D architecture of the genome ，<a href="https://doi.org/10.1186/s13059-015-0745-7">https://doi.org/10.1186/s13059-015-0745-7</a>
+</p>
+<p>流程</p>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/177622-7df3e724f72f8706.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/177622-7df3e724f72f8706.png" width="718" height="992" alt="" loading="lazy" decoding="async"></a><h2 id="contact-map">contact map</h2>
+<p>定义：A contact map is a matrix with rows and columns representing non-overlapping ‘bins’ across the genome.</p>
+<p>Each entry in the matrix contains a count of read pairs that connect the corresponding bin pair in a Hi-C experiment.</p>
+<p>How to determine bin size</p>
+<ul>
+<li>No standard rule. Rao et al. 2014 suggests using a bin size that results in at least 80% of all possible bins with &gt;1000 contacts.</li>
+</ul>
+<p>Two types of approaches to correct bias in the contact map</p>
+<ul>
+<li>Explicit approach — assuming some known bias</li>
+</ul>
+<pre tabindex="0"><code>- Restriction enzyme fragment lengths, GC content, and sequence mappability are three major sources of biases in Hi-C data (Yaffe and Tanay, Nat Genet 2011)
+- HiCNorm — simpler and faster (Hu et al. Bioinformatics 2012)
+</code></pre><ul>
+<li>Implicit approach — assume no known source of bias and that each locus receives equal sequence coverage after biases are removed</li>
+</ul>
+<pre tabindex="0"><code>- In other words, if there is no bias, the total genome-wide contact summation for each locus will be a constant, i.e., each locus has &#39;equal visibility&#39;
+</code></pre><h2 id="contact-matrix-normalization">Contact matrix normalization</h2>
+<p>如何进行标准化</p>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/177622-8e50a48b35e02af0.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/177622-8e50a48b35e02af0.png" width="541" height="351" alt="" loading="lazy" decoding="async"></a><h2 id="鉴别-tad-的算法">鉴别 TAD 的算法</h2>
+<p><strong>HMM（任兵）</strong></p>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/177622-ee87211eb4b5a3fd.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/177622-ee87211eb4b5a3fd.png" width="628" height="399" alt="" loading="lazy" decoding="async"></a><p><strong>Arrowhead</strong></p>
+<a class="image-link" href="/blog/2017-08-11-longxing-bioinfo-hic/177622-53bc76992ca74202.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-08-11-longxing-bioinfo-hic/177622-53bc76992ca74202.png" width="611" height="435" alt="" loading="lazy" decoding="async"></a><hr>
+<p><strong>本文作者</strong>：思考问题的熊</p>
+<p><strong>版权声明</strong>：本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by-nc-nd/4.0">知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议 (CC BY-NC-ND 4.0)</a>
+ 进行许可。</p>
+<p>如果你对这篇文章感兴趣，欢迎通过邮箱订阅我的 <strong>「熊言熊语」会员通讯</strong>，我将第一时间与你分享<strong>肿瘤生物医药领域最新行业研究进展</strong>和我的<strong>所思所学所想</strong>，<a href="https://newsletter.kaopubear.top/">点此链接</a>
+即可进行免费订阅。</p>
+</div>
+  <div class="meta"><div class="terms">
+  <a href="/blog/DvI6ypPftI/">生物信息</a>
+</div>
+</div>
+  
+  <div class="neighbors">
+    <a href="/blog/2018-08-15-bioinfohistory/"><small>较新一篇</small>生物信息学简史</a>
+    <a href="/blog/2018-08-05-ecluseevernote/"><small>较早一篇</small>一位印象大使的印象笔记使用心得</a>
+  </div>
+  
+</article>
+</main>
+  <footer>
+    <div><a href="/blog/archives/">归档</a><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
+    <p>© 思考问题的熊 · 熊言熊语</p>
+  </footer>
+</div>
+<a class="top" aria-label="回到顶部" href="#top"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 10 4l7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<script>const back=document.querySelector('.top');function showTop(){back.classList.toggle('visible',scrollY>450)}showTop();addEventListener('scroll', showTop, {passive:true});</script>
+</body>
+</html>

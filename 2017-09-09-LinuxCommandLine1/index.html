@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Linux Command Line 学习笔记 1 | 熊言熊语</title>
+  <meta name="description" content="说明；写 Linux Command Line 学习笔记系列文章本意只是记录自己学习 《Linux Command Line 》 这本书的过程中看到的一些自己没有留意到的地方，因此绝大多数内容只是记录了相关知识点而没有实际扩展内容，纯粹是为了自己后期回顾时有迹可循。另外，因为直接看的是原版书，所以很多地方中英混杂。更详细地学习建议去阅读原书即可。">
+  
+  <link rel="canonical" href="https://kaopubear.top/blog/2017-09-09-LinuxCommandLine1/">
+  <link rel="icon" href="/blog/favicon.ico">
+  <link rel="alternate" type="application/atom+xml" title="熊言熊语" href="/blog/atom.xml">
+  <link rel="stylesheet" href="/blog/katex/katex.min.css">
+  <link rel="stylesheet" href="/blog/site.min.b3f40788bf169fa1b0b2aa28f0568ce6f619e076fd31ade64c56c0f7dad5b041.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<div class="paper">
+  <header>
+    <div class="intro">
+      <div>
+        <a class="brand" href="/blog/">熊言熊语</a>
+        <p>很高兴和你相遇<br>这里正在记录我的所思所学<br>订阅<a href="https://newsletter.kaopubear.top/" rel="noopener" target="_blank">免费邮件通讯</a>接收最新内容</p>
+      </div>
+      <div class="social">
+        <a href="https://t.me/kaopubear" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M21.74 3.34 18.6 20.1c-.23 1.1-.92 1.35-1.86.84l-5.16-3.75-2.49 2.4c-.27.27-.5.5-1.04.5l.38-5.28 9.61-8.66c.42-.37-.1-.58-.65-.24L5.52 13.38.42 11.8c-1.11-.36-1.12-1.11.23-1.65L20.05 2.7c.9-.34 1.89.21 1.69.64Z"/></svg></a>
+        <a href="/blog/atom.xml" aria-label="订阅 Atom" title="订阅 Atom"><svg width="18" height="18" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="19" r="2.3"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></a>
+      </div>
+    </div>
+    <div class="bar">
+      <nav aria-label="主导航">
+        <a href="/blog/">首页</a>
+        <a href="/blog/archives/">归档</a>
+        <a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a>
+      </nav>
+      <form role="search" action="/blog/search/" method="get">
+        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+        <input name="q" type="search" aria-label="搜索文章" placeholder="搜索文章" maxlength="100">
+      </form>
+    </div>
+  </header>
+  <main id="main">
+<article class="entry">
+  <h1>Linux Command Line 学习笔记 1</h1>
+  <div class="dateline"><time>2017-09-09</time>　1652 字　约 8 分钟阅读</div>
+  <div class="prose"><blockquote>
+<p>说明；写 <strong>Linux Command Line 学习笔记</strong>系列文章本意<strong>只是</strong>记录自己学习 <strong>《Linux Command Line 》</strong> 这本书的过程中看到的一些自己没有留意到的地方，因此绝大多数内容只是记录了相关知识点而没有实际扩展内容，纯粹是为了自己后期回顾时有迹可循。另外，因为直接看的是原版书，所以很多地方中英混杂。更详细地学习建议去阅读原书即可。</p>
+</blockquote>
+<p>关于为什么应该学习 linux 或者说 ubuntn，因为 ubuntn 的中文名字叫做“有盼头”，学了它，你才真正有可能成为计算机的主人，才可能自由地使用你的电脑。</p>
+<p>所谓自由，解释如下：</p>
+<blockquote>
+<p>Freedom is the power to decide what your computer does, and the only way to have this freedom is to know what your computer is doing. Freedom is a computer that is without secrets, one where everything can be known if you care enough to find out.</p>
+</blockquote>
+<p>关于为什么要学习命令行操作而非使用图形界面，解释如下：</p>
+<blockquote>
+<p>graphical user interfaces make easy tasks easy, while command line interfaces make difficult tasks possible<br>
+图形用户界面让简单的任务更容易完成，而命令行界面使完成复杂的任务成为可能。</p>
+</blockquote>
+<h2 id="what-is-the-shell">What Is The Shell</h2>
+<p>一个程序，它接受从键盘输入的命令，然后把命令传递给操作系统去执行。</p>
+<h2 id="navigation">Navigation</h2>
+<p>一个可以让我们访问 shell 的东西，也叫做终端</p>
+<ul>
+<li>
+<p>The File System Tree</p>
+</li>
+<li>
+<p>Current Working Directory<br>
+<code>pwd</code></p>
+</li>
+<li>
+<p>Listing The Contents Of A Directory<br>
+<code>ls</code></p>
+</li>
+</ul>
+<pre tabindex="0"><code>-a 列出所有文件
+-d 查看目录信息
+-F 添加指示符
+-h 人类可读
+-r 相反顺序显示
+-l 详细信息
+-t 按照修改时间排序
+-S 按照文件大小排序
+</code></pre><p>通常当我要查看哪些文件占用了大量空间时会使用<code>ls -alhS |less</code>；当我要看看最近修改过哪些文件时会使用<code>ls -alht |less</code>。</p>
+<p>关于详细格式，需要注意第二行显示的文件硬连接数目，显示的时间如果太久远会有年份信息，如果很近就只有月份信息了。而这个时间日期是上次修改的时间，不是文件创建时间。</p>
+<ul>
+<li>
+<p>Changing The Current Working Directory</p>
+<ul>
+<li>Absolute Pathnames<br>
+绝对路径开始于根目录，紧跟着目录树的一个个分支，一直到达所期望的目录或文件。</li>
+<li>Relative Pathnames<br>
+相对路径开始于工作目录。符号“.” 指的是工作目录，“..” 指的是工作目录的父目录。</li>
+</ul>
+</li>
+<li>
+<p>Shortcuts</p>
+<ul>
+<li><code>cd</code> 进入 home</li>
+<li><code>cd -</code>先前目录</li>
+<li><code>cd ~foo</code> 进入 foo 的 home</li>
+</ul>
+</li>
+</ul>
+<h2 id="exploring-the-system">Exploring The System</h2>
+<ul>
+<li>
+<p><code>uname -a</code></p>
+</li>
+<li>
+<p>内核 <code>cat /proc/version</code></p>
+</li>
+<li>
+<p>linux 版本 <code>lsb_release -a</code></p>
+</li>
+<li>
+<p>系统位数 <code>file /bin/ls</code></p>
+</li>
+<li>
+<p>the amount of free memory</p>
+<p><code>free</code></p>
+</li>
+<li>
+<p>current amount of free space on your disk drives</p>
+<p><code>df</code></p>
+</li>
+<li>
+<p>查看文件类型</p>
+<p><code>file</code></p>
+<p>Linux 没有文件后缀的概念，后缀往往只是让用户易于理解</p>
+<p>Linux 的宗旨是一切皆文件</p>
+</li>
+<li>
+<p>查看文本内容</p>
+<p><code>less</code></p>
+</li>
+</ul>
+<a class="image-link" href="/blog/2017-09-09-LinuxCommandLine1/86742655-ae86-413b-bc49-6292c18c728f.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-09-09-LinuxCommandLine1/86742655-ae86-413b-bc49-6292c18c728f.png" width="734" height="457" alt="" loading="lazy" decoding="async"></a><p><strong>remember: less is more!</strong></p>
+<blockquote>
+<p>一个小小的复制粘贴技巧，鼠标左键双击文件名会自动复制，在需要的地方单击鼠标中间就可以直接黏贴刚才复制过的文件名了。</p>
+</blockquote>
+<ul>
+<li>linux 文件系统</li>
+</ul>
+<a class="image-link" href="/blog/2017-09-09-LinuxCommandLine1/9efab35f-5960-44bc-944a-55c634983915.png" target="_blank" rel="noopener" aria-label="查看原图（在新标签页打开）"><img src="/blog/2017-09-09-LinuxCommandLine1/9efab35f-5960-44bc-944a-55c634983915.png" width="1280" height="697" alt="" loading="lazy" decoding="async"></a><ul>
+<li>
+<p>链接</p>
+<ul>
+<li>
+<p>Symbolic Links</p>
+<ul>
+<li>the same way as a Windows shortcut though of course, they predate the Windows feature by many years</li>
+<li>when we create a symbolic link, we are creating a text description of where the target file is relative to the symbolic link.</li>
+</ul>
+</li>
+<li>
+<p>hard links</p>
+<ul>
+<li>
+<p>every file has a single hard link that gives the file its name</p>
+</li>
+<li>
+<p>When we create a hard link, we create an additional directory entry for a file</p>
+<ul>
+<li>a link cannot reference a file that is not on the same disk partition as the link itself</li>
+<li>may not reference a directory</li>
+</ul>
+</li>
+<li>
+<p><code>-rw-r--r-- 4 me me 1650 2008-01-10 16:33 fun</code></p>
+<p>a “4” which is the number of <strong>hard links</strong> that now exist for the file</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="manipulating-files-and-directories">Manipulating Files And Directories</h2>
+<ul>
+<li>
+<p>通配符</p>
+<p><code>*</code> Matches any characters</p>
+<p><code>?</code> Matches any single character</p>
+<p><code>[characters]</code> Matches any character that is a member of the set characters</p>
+<p><code>[!characters]</code> Matches any character that is not a member of the set characters</p>
+<p><code>[[:class:]]</code> Matches any character that is a member of the specified class</p>
+<p><code>[:alnum:]</code> Matches any alphanumeric character</p>
+<p><code>[:alpha:]</code> Matches any alphabetic character</p>
+<p><code>[:digit:]</code> Matches any numeral</p>
+<p><code>[:lower:]</code> Matches any lowercase letter</p>
+<p><code>[:upper:]</code> Matches any uppercase letter</p>
+<p><code>[abc]*</code> Any file beginning with either an “a”, a“b”, or a“c”</p>
+<p><code>BACKUP.[0-9][0-9][0-9]</code> Any file beginning with “BACKUP.”followed by exactly three numerals</p>
+<p><code>[[:upper:]]*</code> Any file beginning with an uppercase letter</p>
+<p><code>[![:digit:]]*</code> Any file not beginning with a numeral</p>
+<p><code>*[[:lower:]123]</code> Any file ending with a lowercase letter or the numerals “1”, “2”, or “3”</p>
+</li>
+<li>
+<p>cp – Copy files and directories</p>
+</li>
+</ul>
+<pre tabindex="0"><code>-a 全部拷贝包括权限此参数的效果和同时指定&#34;-dpR&#34;参数相同
+-d：当复制符号连接时，把目标文件或目录也建立为符号连接，并指向与源文件或目录连接的原始文件或目录
+-f：强行复制文件或目录，不论目标文件或目录是否已存在
+-i：覆盖既有文件之前先询问用户
+-l：对源文件建立硬连接，而非复制文件
+-p：保留源文件或目录的属性
+-R/r：递归处理，将指定目录下的所有文件与子目录一并处理
+-s：对源文件建立符号连接，而非复制文件
+-u：使用这项参数后只会在源文件的更改时间较目标文件更新时或是名称相互对应的目标文件并不存在时，才复制文件
+-S：在备份文件时，用指定的后缀“SUFFIX”代替文件的默认后缀
+-b：覆盖已存在的文件目标前将目标文件备份
+-v：详细显示命令执行的操作
+</code></pre><ul>
+<li>
+<p>mv – Move/rename files and directories</p>
+</li>
+<li>
+<p>mkdir – Create directories</p>
+</li>
+<li>
+<p>rm – Remove files and directories</p>
+<ul>
+<li>务必小心 Be Careful With rm</li>
+<li>Be particularly careful with wildcards. Consider this classic example. Let's say you want to delete just the HTML files in a directory. To do this, you type: <code>rm *.html</code></li>
+<li>which is correct, but if you accidentally place a space between the “_” and the“.html” like so: <code>rm _ .html</code></li>
+<li>the rm command will delete all the files in the directory and then <strong>complain</strong> that there is no file called “.html”.</li>
+<li>Here is a useful tip. Whenever you use wildcards with rm (besides carefully checking your typing!), test the wildcard first with ls. This will let you see the files that will be deleted. Then press the up arrow key to recall the command and replace the ls with rm.</li>
+</ul>
+</li>
+<li>
+<p>ln – Create hard and symbolic links</p>
+</li>
+</ul>
+<p><a href="http://sourceforge.net/projects/linuxcommand/files/TLCL/16.07/TLCL-16.07.pdf/download">《The Linux Command Line》 原版书籍下载地址</a>
+</p>
+<hr>
+<p><strong>本文作者</strong>：思考问题的熊</p>
+<p><strong>版权声明</strong>：本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by-nc-nd/4.0">知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议 (CC BY-NC-ND 4.0)</a>
+ 进行许可。</p>
+<p>如果你对这篇文章感兴趣，欢迎通过邮箱订阅我的 <strong>「熊言熊语」会员通讯</strong>，我将第一时间与你分享<strong>肿瘤生物医药领域最新行业研究进展</strong>和我的<strong>所思所学所想</strong>，<a href="https://newsletter.kaopubear.top/">点此链接</a>
+即可进行免费订阅。</p>
+</div>
+  <div class="meta"><div class="terms">
+  <a href="/blog/v0Xcy0jQaT/">linux</a>
+</div>
+</div>
+  
+  <div class="neighbors">
+    <a href="/blog/2017-09-09-LinuxCommandLine2/"><small>较新一篇</small>Linux Command Line 学习笔记 2</a>
+    <a href="/blog/2017-09-08-LearnDocker1/"><small>较早一篇</small>Docker 学习笔记 I</a>
+  </div>
+  
+</article>
+</main>
+  <footer>
+    <div><a href="/blog/archives/">归档</a><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
+    <p>© 思考问题的熊 · 熊言熊语</p>
+  </footer>
+</div>
+<a class="top" aria-label="回到顶部" href="#top"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 10 4l7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<script>const back=document.querySelector('.top');function showTop(){back.classList.toggle('visible',scrollY>450)}showTop();addEventListener('scroll', showTop, {passive:true});</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>统计学基础与 R-1 | 熊言熊语</title>
+  <meta name="description" content="入门生物信息，所有人都绕不开统计基础知识和相关实现方式。本章我们将简要介绍统计学相关基础知识以及如何使用 R 语言进行简单地计算和分析。">
+  
+  <link rel="canonical" href="https://kaopubear.top/blog/2017-09-16-RandStatistics1/">
+  <link rel="icon" href="/blog/favicon.ico">
+  <link rel="alternate" type="application/atom+xml" title="熊言熊语" href="/blog/atom.xml">
+  <link rel="stylesheet" href="/blog/katex/katex.min.css">
+  <link rel="stylesheet" href="/blog/site.min.b3f40788bf169fa1b0b2aa28f0568ce6f619e076fd31ade64c56c0f7dad5b041.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<div class="paper">
+  <header>
+    <div class="intro">
+      <div>
+        <a class="brand" href="/blog/">熊言熊语</a>
+        <p>很高兴和你相遇<br>这里正在记录我的所思所学<br>订阅<a href="https://newsletter.kaopubear.top/" rel="noopener" target="_blank">免费邮件通讯</a>接收最新内容</p>
+      </div>
+      <div class="social">
+        <a href="https://t.me/kaopubear" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M21.74 3.34 18.6 20.1c-.23 1.1-.92 1.35-1.86.84l-5.16-3.75-2.49 2.4c-.27.27-.5.5-1.04.5l.38-5.28 9.61-8.66c.42-.37-.1-.58-.65-.24L5.52 13.38.42 11.8c-1.11-.36-1.12-1.11.23-1.65L20.05 2.7c.9-.34 1.89.21 1.69.64Z"/></svg></a>
+        <a href="/blog/atom.xml" aria-label="订阅 Atom" title="订阅 Atom"><svg width="18" height="18" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="19" r="2.3"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="2.7"/></svg></a>
+      </div>
+    </div>
+    <div class="bar">
+      <nav aria-label="主导航">
+        <a href="/blog/">首页</a>
+        <a href="/blog/archives/">归档</a>
+        <a href="https://talk.kaopubear.top/" target="_blank" rel="noopener">想法</a><a href="https://chat.insightpaper.work/" target="_blank" rel="noopener">工具</a><a href="https://newsletter.kaopubear.top/" target="_blank" rel="noopener">通讯</a><a href="https://kaopubear.podcast.xyz/" target="_blank" rel="noopener">播客</a><a href="https://kaopubear.top/resume/" target="_blank" rel="noopener">简历</a><a href="https://kaopubear.top/" target="_blank" rel="noopener">主页</a>
+      </nav>
+      <form role="search" action="/blog/search/" method="get">
+        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+        <input name="q" type="search" aria-label="搜索文章" placeholder="搜索文章" maxlength="100">
+      </form>
+    </div>
+  </header>
+  <main id="main">
+<article class="entry">
+  <h1>统计学基础与 R-1</h1>
+  <div class="dateline"><time>2017-09-16</time>　1896 字　约 7 分钟阅读</div>
+  <div class="prose"><h2 id="写在前面">写在前面</h2>
+<p>入门生物信息，所有人都绕不开统计基础知识和相关实现方式。本章我们将简要介绍统计学相关基础知识以及如何使用 R 语言进行简单地计算和分析。</p>
+<h2 id="描述性统计量">描述性统计量</h2>
+<p>为了解决某个问题，我们通常会观察一组和该问题相关的样本，利用总体中的部分样本来推断总体的情况进而得到相关结论。在通过样本推断总体前，首先需用对已有样本数据进行简单的评估和描述，针对这一需求也就引出了<strong>描述统计量</strong>这一概念。进行描述性统计时，我们最关注数据两个层面的问题：数据的集中趋势和变异分散性。</p>
+<h3 id="数据的集中趋势">数据的集中趋势</h3>
+<p>面对少则几十多则上千个数字，第一步通常是观察平均水平。下面介绍三个计算数据平均水平的概念：分别是均值 (mean)、中位数 (median) 和众数 (mode)。</p>
+<p><strong>均值</strong>：所有观察值的和除以观察的个数。算数平均是最自然和常用的测度，其问题在于对异常值 (outliers) 非常敏感。有极端值存在时，均值不能代表样本的绝大多数情况。</p>
+<p><strong>中位数</strong>：所谓中位数，是指所有样本观测值由小到大排序，位于中间的一个（样本数为奇数）或者两个数据的平均值（样本数为偶数）。</p>
+<p>当数据分布对称时，中位数近似等于算数平均数；当数据正倾斜时（图像向右倾斜），中位数小于算数平均数；当数据负倾斜时（图像向左倾斜），中位数大于算数平均数。因此，我们可以通过比较样本的均值和中位数对数据的分布对称性进行初判断。</p>
+<p><strong>众数</strong>：在样本所有观测值中，出现频率最大（出现次数最多）的数值称为众数。这里需要说明，当数据量很大而且数值不会多次重复出现时众数并<strong>不</strong>能带来太多信息。比如当计算上万个基因的表达量后，得到的众数最可能是 0，因为每个基因的表达值或多或少都有一些不同，这时候出现最多的就是那些没有检测到表达基因的 0 了。但是在遇到类别数据而非数值型数据时众数有很大用处，或者说众数是唯一可以用于类别数据的平均数。</p>
+<p>在 R 中，均值和中位数可以通过<code>mean()</code>和<code>median()</code>进行计算，而众数可以通过<code>modeest</code>包<code>mfv()</code>函数得到。</p>
+<h3 id="数据的变异性离散性">数据的变异性（离散性）</h3>
+<p>平均数显然不能说明一切问题，在说明样本数据时我们还必须考虑数据是不是过于分散。例如在篮球队员投篮平均得分相同的情况下，更重要的是知道他们谁发挥更加稳定。</p>
+<p><strong>极差 (range) <strong>指一个样本中最大值和最小值之间的差值。在统计学中也称为</strong>全距</strong>，它能够指出数据的“宽度”（范围）。但它和均值一样易受极端值影响，而且也会受样本量明显影响。</p>
+<p>针对极差的缺点，统计学又引入<strong>分位数 (quantiles) <strong>概念，通俗讲是把数据的“宽度”细分后再去进行比较从而更好地描述数据的分布形态。分位数用三个点将从小到大排列好的数据分为四个相等部分，而这三个点也就是我们常说的</strong>四分位数</strong>，分别叫做下四分位数，中位数和上四分位数。当然，除了四分位也可以计算十分位或者百分位。</p>
+<p>分位数的引进能够说明数值的位置，但无法说明某数值在该位置出现的概率。为了说明数据的稳定程度，我们可以考虑计算每个数据值到平均数的距离（此处可以脑补一个高瘦形的数据曲线和矮胖形的数据曲线），但样本中所有观测值与均值偏差的和永远是 0。为了解决这种正负距离相互抵消的问题，统计学又引入**方差 (variance) <strong>和</strong>标准差 (standard deviation) **概念。</p>
+<p>所谓<strong>方差</strong>指数值与均值距离平方数的平均数，而<strong>标准差</strong>则是方差的平方根。标准差体现了数据的变异度，标准差越小，数值和均值越近。通常均值用<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>表示，而标准差用<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span>表示。</p>
+<p>在 R 中，可以通过<code>quantile()</code>计算分位数，通过<code>var()</code>来计算方差，通过<code>sd()</code>来计算标准差。</p>
+<p>有了<strong>标准差</strong>的概念，随之而来的问题是当两个样本标准差相同但是均值相差很大时该如何做出区分。于是，统计学引入了<strong>变异系数 (coefficient of variation, CV)</strong> 概念，变异系数是指样本标准差除以均值再乘 100%。变异系数不会受数据尺度的影响，因此常用来进行不同样本之间变异性的比较。</p>
+<p>在实际的数据分析中，如果要比较不同数据集（均值和标准差都不同）之间的数值，通常会引入<strong>z score</strong>的概念，z score 的计算方法是用某一数值减去均值在除以标准差。通过对原始数据进行 z 变换，我们将不同数据集转化为一个新的均值为 0，标准差为 1 的分布。</p>
+<h3 id="计算描述性统计量">计算描述性统计量</h3>
+<p>在 R 中，使用<code>summary()</code>函数会得到一个 data frame 的很多 描述性统计量。当数据某一列是数值型变量时，可以得到该列数据的均值、极值、方差和分位数。</p>
+<p>下面我们使用 R 中内置的数据<strong>Edgar Anderson's Iris Data</strong>进行一些简单展示。</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#06287e">summary</span>(iris)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic">#查看常用的描述统计量</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>Sepal.Length Sepal.Width Petal.Length Petal.Width Species
+</span></span><span style="display:flex"><span>Min. :4.300 Min. :2.000 Min. :1.000 Min. :0.100 setosa :50
+</span></span><span style="display:flex"><span>1st Qu.:5.100 1st Qu.:2.800 1st Qu.:1.600 1st Qu.:0.300 versicolor:50
+</span></span><span style="display:flex"><span>Median :5.800 Median :3.000 Median :4.350 Median :1.300 virginica :50
+</span></span><span style="display:flex"><span>Mean :5.843 Mean :3.057 Mean :3.758 Mean :1.199
+</span></span><span style="display:flex"><span>3rd Qu.:6.400 3rd Qu.:3.300 3rd Qu.:5.100 3rd Qu.:1.800
+</span></span><span style="display:flex"><span>Max. :7.900 Max. :4.400 Max. :6.900 Max. :2.500
+</span></span></code></pre></div><h3 id="形象化展示">形象化展示</h3>
+<p>所谓形象化展示就是用图来展示数据结果，比较常见的方法有条形图，箱线图，直方图等</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#06287e">boxplot</span>(iris<span style="color:#666">$</span>Sepal.Length)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 使用箱线图展示某一列数据的分布情况</span>
+</span></span></code></pre></div><a class="image-link" href="/blog/2017-09-16-RandStatistics1/177622-83710dc3bce4e961.png" target="_blank" rel="noopener" aria-label="查看原图，鸢尾花萼片长度的箱线图（在新标签页打开）"><img src="/blog/2017-09-16-RandStatistics1/177622-83710dc3bce4e961.png" width="676" height="538" alt="鸢尾花萼片长度的箱线图" loading="lazy" decoding="async"></a><div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#06287e">hist</span>(iris<span style="color:#666">$</span>Sepal.Length)
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 使用直方图展示某一列数据的分布情况</span>
+</span></span></code></pre></div><a class="image-link" href="/blog/2017-09-16-RandStatistics1/177622-078cba25e1f4b3f1.png" target="_blank" rel="noopener" aria-label="查看原图，鸢尾花萼片长度的直方图（在新标签页打开）"><img src="/blog/2017-09-16-RandStatistics1/177622-078cba25e1f4b3f1.png" width="676" height="538" alt="鸢尾花萼片长度的直方图" loading="lazy" decoding="async"></a><div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-r" data-lang="r"><span style="display:flex"><span><span style="color:#06287e">plot</span>(<span style="color:#06287e">ecdf</span>(iris<span style="color:#666">$</span>Sepal.Length))
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#60a0b0;font-style:italic"># 绘制简单的累积分布函数图展示某一列数据分布情况</span>
+</span></span></code></pre></div><a class="image-link" href="/blog/2017-09-16-RandStatistics1/177622-d34a056f4fe477d3.png" target="_blank" rel="noopener" aria-label="查看原图，鸢尾花萼片长度的经验分布函数（在新标签页打开）"><img src="/blog/2017-09-16-RandStatistics1/177622-d34a056f4fe477d3.png" width="676" height="538" alt="鸢尾花萼片长度的经验分布函数" loading="lazy" decoding="async"></a><hr>
+<p><strong>本文作者</strong>：思考问题的熊</p>
+<p><strong>版权声明</strong>：本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by-nc-nd/4.0">知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议 (CC BY-NC-ND 4.0)</a>
+ 进行许可。</p>
+<p>如果你对这篇文章感兴趣，欢迎通过邮箱订阅我的 <strong>「熊言熊语」会员通讯</strong>，我将第一时间与你分享<strong>肿瘤生物医药领域最新行业研究进展</strong>和我的<strong>所思所学所想</strong>，<a href="https://newsletter.kaopubear.top/">点此链接</a>
+即可进行免费订阅。</p>
+</div>
+  <div class="meta"><div class="terms">
+  <a href="/blog/UrqlObNL0t/">R</a><a href="/blog/bPxOfgU9YC/">数据科学</a><a href="/blog/Ud1JPVbW1rU/">统计</a>
+</div>
+</div>
+  
+  <div class="neighbors">
+    <a href="/blog/2017-09-18-RandStatistics2/"><small>较新一篇</small>统计学基础与 R-2</a>
+    <a href="/blog/2017-09-15-vscode1/"><small>较早一篇</small>VScode 使用初体验</a>
+  </div>
+  
+</article>
+</main>
+  <footer>
+    <div><a href="/blog/archives/">归档</a><a href="/blog/tags/">标签</a><a href="/blog/atom.xml">Atom 订阅</a></div>
+    <p>© 思考问题的熊 · 熊言熊语</p>
+  </footer>
+</div>
+<a class="top" aria-label="回到顶部" href="#top"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 10 4l7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<script>const back=document.querySelector('.top');function showTop(){back.classList.toggle('visible',scrollY>450)}showTop();addEventListener('scroll', showTop, {passive:true});</script>
+</body>
+</html>
