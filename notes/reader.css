@@ -1,0 +1,96 @@
+.notes-lede {
+  color: #666;
+  margin: 8px 0 30px;
+  font-size: 15px;
+}
+#note-list {
+  border-top: 1px solid var(--line);
+}
+.note {
+  padding: 32px 0 34px;
+  border-bottom: 1px solid var(--line);
+}
+.note time,
+.note small,
+.notes-back {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #707070;
+  font-variant-numeric: tabular-nums;
+}
+.note small {
+  margin-left: 12px;
+}
+.note-body {
+  font-size: 17px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  margin: 12px 0 0;
+  color: #292929;
+}
+.note-reference {
+  border-left: 2px solid #c9d8d1;
+  padding: 0 0 0 17px;
+  margin: 18px 0 0;
+  color: #505754;
+}
+.note-source {
+  color: #295542;
+  font-weight: 520;
+  text-decoration: underline;
+  text-decoration-color: #b6c8be;
+  line-height: 1.65;
+}
+.note-reference p {
+  font-size: 15px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  margin-top: 7px;
+}
+.note-reference span {
+  font-size: 13px;
+  color: #64736b;
+  margin-right: 10px;
+}
+.notes-back {
+  display: inline-block;
+  margin: 0 0 16px;
+  text-decoration: underline;
+}
+#notebook [hidden] {
+  display: none;
+}
+#note-state {
+  color: #707070;
+  font-size: 15px;
+}
+#note-state:not(:empty) {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
+}
+#notes-more {
+  display: block;
+  color: var(--copy);
+  font: inherit;
+  font-size: 15px;
+  min-height: 44px;
+  border: 0;
+  background: white;
+  margin: 20px auto 0;
+  cursor: pointer;
+}
+@media (max-width: 540px) {
+  .note {
+    padding: 24px 0;
+  }
+  .note-body {
+    font-size: 16px;
+  }
+  .note-reference {
+    padding-left: 12px;
+  }
+  .notes-lede {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+}
