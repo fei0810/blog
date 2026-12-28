@@ -40,7 +40,7 @@
       const edit = add(card, "small", "更新于 " + dates.format(entry.updated));
       edit.className = "note-updated";
     }
-    if (entry.history && window.noteStory)
+    if ((entry.history || entry.images?.length) && window.noteStory)
       window.noteStory.render(
         card,
         entry,

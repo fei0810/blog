@@ -72,7 +72,7 @@ window.noteStory = (() => {
     close.focus();
   }
   function render(card, item, path, compact = false) {
-    const h = item.history,
+    const h = item.history || { images: item.images, links: [] },
       text = item.text.trim();
     const blocks = parts(text),
       total = blocks.length;
@@ -142,6 +142,7 @@ window.noteStory = (() => {
       group(i);
       start = blocks[i]?.index;
     }
+    if (!item.history) return;
     const foot = node(content, "div", "story-credit");
     external(
       foot,
