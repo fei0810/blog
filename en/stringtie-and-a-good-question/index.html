@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What I Didn’t Expect to Learn from a Duplicate Gene ID in StringTie | KaopuBear</title>
+  <meta name="description" content="The same annotation file, a different number of genes in every sample. Someone had already asked my question. I wish I’d asked it that well.">
+  
+  <link rel="canonical" href="https://kaopubear.top/blog/en/stringtie-and-a-good-question/">
+  <link rel="alternate" hreflang="zh-CN" href="https://kaopubear.top/blog/2019-05-07-stringtiegenetpm/">
+      <link rel="alternate" hreflang="en" href="https://kaopubear.top/blog/en/stringtie-and-a-good-question/">
+      <link rel="alternate" hreflang="x-default" href="https://kaopubear.top/blog/2019-05-07-stringtiegenetpm/">
+  
+  <link rel="icon" href="/blog/favicon.ico">
+  <link rel="stylesheet" href="/blog/brand/reading.css">
+  
+  <link rel="stylesheet" href="/blog/site.min.0a4d60bbae2b65575ff3b68786b83933794285ea5122ccca286c597c689ae3ce.css">
+  <link rel="stylesheet" href="/blog/english.min.788d58e140a4f3df590638434e129cd624fbee455f6b58e9c6ce4a9c8006b58b.css">
+  <link rel="stylesheet" href="/blog/language.min.ce5a21bc9cfd414133c193facce269fb2a031f5ae074bfd1c5098dedbf397ad5.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="signature" href="/blog/en/">KaopuBear</a>
+    <nav aria-label="Main">
+      <a href="/blog/en/" aria-current="location">Essays</a>
+      <a class="language" href="/blog/2019-05-07-stringtiegenetpm/" hreflang="zh-CN" lang="zh-CN" title="中文原文">中文</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="paper">
+<article class="entry">
+  <div class="essay-heading">
+    <a href="/blog/en/">← All essays</a>
+  </div>
+  <h1>What I Didn’t Expect to Learn from a Duplicate Gene ID in StringTie</h1>
+  
+  <div class="dateline"><span>Originally published <time datetime="2019-05-07">May 7, 2019</time></span></div>
+  <div class="prose"><blockquote>
+<p>Bioinformatics was like a box of chocolates. You never know what you’re gonna get. <em>The Life and Times of Ah Fei</em></p>
+</blockquote>
+<h2 id="a-little-background">A Little Background</h2>
+<p>I never much liked using Cufflinks, so when StringTie came along I generally avoided that, too. On the rare occasions I did use it, I barely scratched the surface. Still, StringTie gives you gene-level TPMs directly, which saves you the trouble of building a separate index as you would with RSEM. So recently, after annotating some genes myself, I used it to run a perfectly routine gene quantification job on a dozen or so samples. I figured I’d put together an expression matrix and get on with the downstream analysis. And then, oh my God. Every output file had a different number of rows. A different number of genes. I’d used the same annotation file for every sample. I went back and counted the genes in the original annotation. Some output files had seven extra rows, some had five, and so on.</p>
+<h2 id="a-few-things-i-tried">A Few Things I Tried</h2>
+<p>No need to panic. First, which genes had I acquired? It turned out that eight or nine were showing up more than once in the output. I went back to the annotation file to see what those genes were up to. I picked three more or less at random and spotted a pattern. There were gaps in the numbering of their transcript IDs, because I’d filtered out some transcripts I didn’t want earlier in the analysis. In the screenshot below, for instance, I’d removed 2 and 3 from the GFF file and ended up with two identical gene IDs in the output.</p>
+<a class="image-link" href="/blog/2019-05-07-stringtiegenetpm/20190606000250.png" target="_blank" rel="noopener" aria-label="View original image, The transcripts in my annotation file. The numbering jumps from 1 to 4. (opens in a new tab)"><img src="/blog/2019-05-07-stringtiegenetpm/20190606000250.png" width="1168" height="145" alt="The transcripts in my annotation file. The numbering jumps from 1 to 4." loading="lazy" decoding="async"></a><p>Could StringTie really not cope with a gap in the numbering? I was busy rolling my eyes at the sheer silliness of this bug while I renumbered the transcripts and tried again. Same duplicates. So much for my bug. There had to be something else going on.</p>
+<p>I took another look at those transcripts. <code>CS.104750</code> came up twice. One entry spanned transcripts 1 and 4 (18509027-18513961), the other transcripts 5 through 8 (18574381-18579343). If the gap in the IDs had done it, transcript 1 should have been on its own, with all the others together. This looked more like a split by position. Transcripts 1 and 4 don’t overlap with transcripts 5 through 8, so the two groups seemed to have been counted as separate genes. I checked the other duplicates. They all fit.</p>
+<p>Fine. Now, if nonoverlapping transcripts get counted as separate genes, why did the number of duplicated genes vary from sample to sample? How exactly does StringTie go about quantifying genes? I’d run out of things I could settle by guessing. Time to look up the original paper and the source code.</p>
+<h2 id="a-pleasant-surprise">A Pleasant Surprise</h2>
+<p>Experience suggested I was unlikely to be the first person to run into this. I asked a few friends, but the answers I got were to slightly different questions. I might as well open an issue on GitHub. Out of habit, I did a quick search first for <code>stringtie gene abundance duplicate</code>. The <a href="https://github.com/gpertea/stringtie/issues/192">second Google result</a> was somebody wondering exactly the same thing I was. It seemed to be the only relevant result, too. And they’d asked on GitHub.</p>
+<p>I clicked through to find quite a long exchange. The developer and the person who’d opened the issue had gone back and forth several times. By the time I finished reading, I’d let out a long sigh of relief. <a href="https://github.com/gpertea/stringtie/issues/192">The issue</a> answered my question and, as a bonus, gave me one of the best examples I’ve seen of how to ask a question. It’s well worth looking at and thinking about how we ask our own questions.</p>
+<p>Here are some excerpts, with a few comments of my own.</p>
+<blockquote>
+<p>I am currently running stringtie on Arabidopsis rna-seq data sets and I am encountering duplication events that vary from sample to sample. The command I am running is:</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sh" data-lang="sh"><span style="display:flex"><span>stringtie -v -p <span style="color:#40a070">1</span> -e -o test.gtf -G TAIR10_Araport11.gtf -A test.ga -l <span style="color:#007020">test</span> OutputFromHisat-Samtools_sort-Samtoools_Index.bam
+</span></span></code></pre></div><blockquote>
+<p>I am using the arabidopsis gtf downloaded from TAIR, and the reads I am running are downloaded from NCBI. My workflow is trimmomatic, hisat2, samtools_sort, samtools_index, stringtie. I am running stringtie v1.3.4d. My workflow was run on a llinux slurm cluster, and I have also verified the same results on my local machine (Ubuntu 18.04).</p>
+<p>I typically have 1 or 2 genes per run that have duplication events.</p>
+<p>A colleague running the same workflow on bovine data is having the same issue.</p>
+</blockquote>
+<p>The person who opened the issue started by saying which species the data came from, pasted in the complete command they’d run, and explained where they’d downloaded the reference genome. They laid out the analysis workflow and specified the version of StringTie. They’d also made a point of checking that they got the same result on a server cluster and on their own machine, and a friend had reproduced the problem, too. There were always one or two genes that turned up twice in the abundance estimates.</p>
+<p>In the first reply, the developer asked whether the annotation file had been modified in a way that might have left duplicate gene IDs in the file itself. They also asked for a small sample from one of the offending BAM files and very helpfully explained how to extract it. I’ll skip the original reply here. This is what the person who opened the issue wrote back.</p>
+<blockquote>
+<p>Sorry, the name of the gtf was confusing, it makes more sense in the context of our workflow. Yes, the gtf was produced from the file on the TAIR page named</p>
+</blockquote>
+<pre tabindex="0"><code>Araport11_GFF3_genes_transposons.201606.gff.gz
+</code></pre><blockquote>
+<p>using the command from Cufflinks</p>
+</blockquote>
+<pre tabindex="0"><code>gffread -E Araport11_GFF3_genes_transposons.201606.gff -T -o- &gt; TAIR10_Araport11.gtf
+</code></pre><blockquote>
+<p>I cannot attach my file due to size constraints, but by downloading the above file and using that command you should be able to get the same reference file to work with. The file that results from the above command does not appear to have duplicates.</p>
+<p>In the output files from stringtie on my arabidopsis data, each file seems to have a random duplication of 1 of three genes. Those genes are:</p>
+</blockquote>
+<pre tabindex="0"><code>ATCG09900
+AT1G79790
+AT1G58520
+</code></pre><blockquote>
+<p>Here is a subset of my list of my output files (whole list is very long), and below each file name is what gene is duplicated (bash uniq command). The name of the file indicates the srx ID from NCBI. Each of these samples had multiple runs associated with it (sra). Before running through the pipeline these “sra” were combined into one large fastq file corresponding to their respective “srx”. You will notice that each file had different combinations of genes that were duplicated, but that they were always 1 of the 3 genes listed above.</p>
+</blockquote>
+<pre tabindex="0"><code>SRX2248274/SRX2248274_vs_TAIR10_Araport11.ga
+SRX2248275/SRX2248275_vs_TAIR10_Araport11.ga
+AT1G58520
+SRX2248276/SRX2248276_vs_TAIR10_Araport11.ga
+AT1G58520
+SRX2248277/SRX2248277_vs_TAIR10_Araport11.ga
+AT1G58520
+SRX2248278/SRX2248278_vs_TAIR10_Araport11.ga
+AT1G58520
+SRX2248279/SRX2248279_vs_TAIR10_Araport11.ga
+AT1G58520
+ATCG09900
+SRX2248280/SRX2248280_vs_TAIR10_Araport11.ga
+AT1G58520
+SRX2248281/SRX2248281_vs_TAIR10_Araport11.ga
+AT1G58520
+SRX2248282/SRX2248282_vs_TAIR10_Araport11.ga
+AT1G58520
+SRX2248283/SRX2248283_vs_TAIR10_Araport11.ga
+AT1G58520
+ATCG09900
+SRX2248284/SRX2248284_vs_TAIR10_Araport11.ga
+AT1G58520
+ATCG09900
+SRX2248285/SRX2248285_vs_TAIR10_Araport11.ga
+AT1G58520
+SRX2248286/SRX2248286_vs_TAIR10_Araport11.ga
+AT1G58520
+SRX2248287/SRX2248287_vs_TAIR10_Araport11.ga
+AT1G58520
+</code></pre><blockquote>
+<p>As I was thinking about it, I got paranoid that this combining of sra’s into srx may have caused the issue, so I redid it with a sample without combining (used sample SRR4426362). I got the same results. The attached files are a subset of the resulting *.bam that will cause a duplication event when used with this command and the above mentioned reference file:</p>
+</blockquote>
+<pre tabindex="0"><code>stringtie -v -p 1 -e -o test1.gtf -G TAIR10_Araport11.gtf -A test1.ga -l catz bundle.bam
+</code></pre><blockquote>
+<p>I used this command to see the duplicated gene in the gene abundance file:</p>
+</blockquote>
+<pre tabindex="0"><code>awk &#39;{print $1}&#39; test1.ga|sort |uniq -d
+# AT1G58520
+</code></pre><blockquote>
+<p>I have also included the output gene abundance file from this subset bam.</p>
+<p>I went through all of this again to verify that the results are still happening. Our workflow is using the latest editions of all of the other software as well.</p>
+<p>I had to rename the attached files with a &quot;.txt&quot; extension to be able to upload them to git hub, so I hope that the bam still work when you get it.</p>
+</blockquote>
+<p>It’s quite a long reply. First, they explained what they’d done to the GTF file and gave the exact commands. Then they described a few things they’d tried and some possible causes they’d been able to rule out. Finally, they uploaded the test file the developer had asked for. Here’s the developer’s second reply. Now we’re getting into the specifics of what was going on.</p>
+<blockquote>
+<p>Ah, I thought you somehow suggested that <em>transcripts</em> were duplicated (the fix mentioned in the release notes for v1.3.1 was about that), but now I see that your problem is that <em>genes</em> are duplicated in the &quot;gene abundance&quot; output file.</p>
+<p>That's actually not quite true; each line in that output file is rather about estimating abundance for&quot;gene&quot;regions (loci), formed by overlapping transcripts, and in some cases such gene regions are not uniquely identified by their ID/name, the <em>coordinates</em> (genomic location) of each such&quot;gene region&quot; (locus) sometimes make a very important distinction.</p>
+<p>Look at the transcripts for that gene (AT1G58520) in the annotation file: there are 7 transcripts there, but one of them (AT1G58520.3) is actually not overlapping any of the others, so StringTie treats it as a separate locus (&quot;gene&quot;), and thus it creates a separate entry in the gene abundance file for that particular locus (AT1G58520|Chr1(+)21729913-21731344) which is different from the other, &quot;main&quot; locus which has all the other overlapping transcripts: AT1G58520|Chr1(+)21732566-21738808</p>
+<p>StringTie cannot &quot;trust&quot; the reference annotation, as sometimes the gene ID can be just a duplicated string providing no true locus identity.. So you can think of it as StringTie splitting that &quot;gene&quot; into two non-overlapping gene regions and assessing the expression for each gene region independently. Again, the identity of a &quot;gene&quot; (actually &quot;locus&quot;) in that file is given by gene ID <strong>and</strong> the genomic location of the underlying cluster of transcripts which define that locus.</p>
+<p>As you can see, that single transcript gene region (locus Chr1(+):21729913-21731344) has zero coverage so I don't know if that gene region is even real (or perhaps just an annotation artifact).</p>
+<p>If you really do not care about these situations (where gene definitions are not quite consistent with the transcripts so StringTie separates them like this), you could just add up the coverage values for all these lines with the same gene ID in the gene abundance file and call that the &quot;total&quot; abundance of that &quot;gene&quot; -- but this could be really misleading if the gene ID is not uniquely identifying a locus, i.e. if it's duplicated in other places on the genome (perhaps even on another chromosome).</p>
+</blockquote>
+<p>There’s a lot in that reply. Much as I’d suspected, what counts in StringTie’s “gene abundance” file is where the gene is, not just what it’s called. Two clumps of transcripts with no overlap get treated as two separate locations, each with its own estimate. The developer used the Arabidopsis annotation to show why the software won’t take an annotation file’s word for it. Sometimes the same gene ID does get used twice. So you can think of StringTie as splitting the gene in two where the transcripts don’t overlap and estimating the two parts separately. It’s the locus that counts. The developer added that if you really don’t care about that distinction you could combine the entries by hand. Though if a gene turns up in two different places in the genome, I’m not sure what you’d gain by doing that.</p>
+<p>The person who’d opened the issue didn’t stop there. They had another question, the very one I mentioned earlier. Why weren’t the duplicates the same across samples?</p>
+<blockquote>
+<p>Ok, that makes a lot of sense, I like that stringtie identifies genes this way so that it does not combine only on a gene ID. What I am seeing though is that stringtie will &quot;duplicate&quot; some genes in only some of the output files.</p>
+<p>It would make sense if it did it all the time, but I only see it happening in some of them. I guess what I am concerned about is that stringtie is Identifying different amounts of genes each time. So far for arabidopsis I have seen it identify either 37363 or 37364 genes.</p>
+<p>From your last response, it seems that it should be identifying scenarios like the AT1G58520 and the AT1G58520.3 every single time it is run, not just occasionally. I was looking back at my data, and it appears that yes, this is true for AT1G58520, but it is not for <strong>ATCG09900</strong>. At the bottom of this response I have a grep of my gene abundance files for gene <strong>ATCG09900</strong>, and it appears that in some samples stringtie identifies 2 copies, but sometimes only 1.</p>
+<p>I looked at the reference.gtf, and it looks like it should have 2 copies every time like AT1G58520 because even though it has the same gene ID, it has <strong>different</strong> genomic location. Your response above makes a lot of sense to me, stringtie should require both gene ID and genomic location to avoid bad reference.gtf files. My problem now is that I don't understand why in the case of <strong>ATCG09900</strong> it is not being consistent across samples? I would think that the part of stringtie that identifies the gene from the reference.gtf would be independent of the sample.</p>
+<p>Here is the reference.gtf for gene <strong>ATCG09900</strong>, I would expect that stringtie would always identify it as 2 genes from your last response:</p>
+</blockquote>
+<pre tabindex="0"><code>ChrC	Araport11	exon	7967	7996	241.00	-	.	transcript_id &#34;ATCG09900.1&#34;; gene_id &#34;ATCG09900&#34;; gene_name &#34;ATCG09900&#34;;
+ChrC	Araport11	exon	8176	8207	241.00	-	.	transcript_id &#34;ATCG09900.2&#34;; gene_id &#34;ATCG09900&#34;; gene_name &#34;ATCG09900&#34;;
+</code></pre><blockquote>
+<p>Here is a section of a grep of my output gene abundance files that shows that <strong>ATCG09900</strong> is sometimes represented by 2 copies, and sometimes only 1. It seems that its representation as 2 copies is independent of if it is actually expressed or not.</p>
+</blockquote>
+<pre tabindex="0"><code>SRX2248582/SRX2248582_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	7996	0.000000	0.000000	0.000000
+ATCG09900	ATCG09900	ChrC	-	8176	8207	0.0	0.0	0.0
+SRX2248583/SRX2248583_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	8207	0.0	0.0	0.0
+SRX2248584/SRX2248584_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	7996	1.533333	0.790024	1.578678
+ATCG09900	ATCG09900	ChrC	-	8176	8207	0.0	0.0	0.0
+SRX2248585/SRX2248585_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	8207	0.0	0.0	0.0
+SRX2267752/SRX2267752_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	8207	0.0	0.0	0.0
+SRX2267753/SRX2267753_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	8207	0.0	0.0	0.0
+SRX2267754/SRX2267754_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	8207	0.0	0.0	0.0
+SRX2267755/SRX2267755_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	7996	0.333333	0.276271	0.562470
+ATCG09900	ATCG09900	ChrC	-	8176	8207	0.875000	0.725212	1.476486
+SRX2267756/SRX2267756_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	7996	0.333333	0.177870	0.363462
+ATCG09900	ATCG09900	ChrC	-	8176	8207	0.281250	0.150078	0.306671
+SRX2267757/SRX2267757_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	8207	0.0	0.0	0.0
+SRX2267758/SRX2267758_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	8207	0.0	0.0	0.0
+</code></pre><p>Once again, they posted their actual results in considerable detail and made it very clear what they couldn’t make sense of. The developer elaborated.</p>
+<blockquote>
+<p>Good question -- apologies for leaving out an important piece of information in my previous explanation: the fact that overlaps with <em>read alignments</em> from the BAM file are also taken into account when determining a &quot;gene region&quot; (locus), so they can act as a &quot;glue&quot;, or &quot;bridge&quot; which could put together &quot;gene regions&quot; otherwise separated when looking only at overlaps between <em>reference transcripts</em>. So it is likely that in some samples the two gene regions of ATCG09900 get &quot;bridged&quot; by read alignments overlapping both those regions.. Thus only one gene region is reported for such samples.</p>
+<p>It is all related to the concept of &quot;bundle&quot; as used by StringTie. Read alignments and reference transcripts are binned together in a &quot;bundle&quot; defined as a <em>transitive closure</em> of the <em>exon overlap</em> relationship between these objects (read alignments or reference transcripts (guides)). StringTie analyses a &quot;bundle&quot; and unless &quot;weak spots&quot; are found (spurious alignments) to break the bundle into multiple regions, the &quot;bundle&quot; will end up as a &quot;gene region&quot; (locus) reported in the output.</p>
+<p>This &quot;clustering by overlap&quot; approach can also have the downside of <em>merging</em> multiple otherwise clearly distinct gene regions together (i.e. with different reference gene IDs), when alignment artifacts and/or transcriptional noise artificially &quot;bridge&quot; over intergenic regions, in some rare cases (especially when the actual genes are very close to each other).</p>
+</blockquote>
+<p>First, the developer thanked them for an excellent question. There was an important detail about the counting they’d left out. When StringTie decides how far a gene extends, it also takes the actual read alignments into account. Reads can act as glue between two otherwise separate stretches of the genome. If that happens, the gene won’t be split. The developer also pointed out some shortcomings of handling the data this way.</p>
+<p>That cleared things up. In a final reply to the developer, the person who’d asked the question summed up what they’d learned in their own words. Here’s what they wrote.</p>
+<blockquote>
+<p>Ahh, very good. So the samples where there is only 1 gene region means that there was either a bridge between the two transcripts, or there was no spurious alignment to break apart the bundle (in my case, this often meant no alignment).</p>
+<p>With that info, I think I am able to answer my last question on my own. Above, some of the samples has genes that had fpkm of 0, but they still split, while others had fpkm of 0 and did not split. For example:</p>
+</blockquote>
+<pre tabindex="0"><code>SRX2248582/SRX2248582_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	7996	0.000000	0.000000	0.000000
+ATCG09900	ATCG09900	ChrC	-	8176	8207	0.0	0.0	0.0
+SRX2248583/SRX2248583_vs_TAIR10_Araport11.ga
+ATCG09900	ATCG09900	ChrC	-	7967	8207	0.0	0.0	0.0
+</code></pre><blockquote>
+<p>It would appear that SRX2248582 and SRX2248583 should both fail to break the bundle since no alignment has happened in either that would cause the bundle to break. This is the case in SRX2248583 but not in SRX2248582.</p>
+<p>I went and looked at the sam file for these, and found that SRX2248582 had a read in that region, while SRX2248583 did not (I also checked the region 100 before, but none overlapped with the region so for brevity I will omit them):</p>
+</blockquote>
+<pre tabindex="0"><code>$ grep ChrC *.sam| awk -F &#34;\t&#34; &#39;{ if(($4 &gt;= 7967 &amp;&amp; $4 &lt;= 8207)) { print } }&#39;
+SRR4426896.15866700	16	ChrC	8000	60	9M1I90M	*	0	0	ATATATATATTTTTTTTTCATTTTCTATATTTTTTTCTATATTTTATTATATTATTATATATATATATATTCTTTTTGATTATTTGATTATATAAATATA	CEEDEEEDDDDDDFFFDDDHHGGHHJJJJIGIJIIJIJJJJJIJIHIIGIGGIGJJJJIJJJJJJJJJJJJJJJJJJJJJJJIJJJJHHHHHFFFFFCCC	AS:i:-8	ZS:i:-10	XN:i:0	XM:i:0	XO:i:1	XG:i:1	NM:i:1	MD:Z:99	YT:Z:UU	NH:i:1
+$ cd ../SRX2248583
+$ grep ChrC *.sam| awk -F &#34;\t&#34; &#39;{ if(($4 &gt;= 7967 &amp;&amp; $4 &lt;= 8207)) { print } }&#39;
+</code></pre><blockquote>
+<p>I suppose that this spurious alignment caused the split, but was not counted towards the fpkm for some other reason.</p>
+<p>Thank you for all of your help and quick response times, I appreciate it a lot.</p>
+</blockquote>
+<p>In that last reply the person who’d opened the issue mentioned something else they’d noticed. They’d seen the same gene come back with an abundance of zero in several samples. In some it had split in two. In others it hadn’t. They wondered if the difference might come down to whether a read had aligned there, as the developer had suggested. So they went back to the alignments for that stretch of the genome in the different samples. Sure enough, what they found fit the explanation.</p>
+<h2 id="a-few-thoughts">A Few Thoughts</h2>
+<p>I got this far and couldn’t resist leaving a comment on GitHub. The issue was closed.</p>
+<a class="image-link" href="/blog/2019-05-07-stringtiegenetpm/20190606000354.png" target="_blank" rel="noopener" aria-label="View original image, My comment on the closed GitHub issue, thanking both of them for the discussion. (opens in a new tab)"><img src="/blog/2019-05-07-stringtiegenetpm/20190606000354.png" width="985" height="233" alt="My comment on the closed GitHub issue, thanking both of them for the discussion." loading="lazy" decoding="async"></a><small class="image-caption">My comment on the closed GitHub issue, thanking both of them for the discussion.</small><p>My first guess when I started debugging had been about a symptom. A little more digging had given me a plausible explanation. Reading the whole exchange on GitHub brought home to me just how much a well-asked question can do. It can draw out a crucial piece of information from the person answering and give them a chance, one step at a time, to fill in whatever’s still missing. Without that detailed account of the problem and the thought the person asking had put into it, who knows how many more rounds it would have taken to get to the bottom of things.</p>
+<p>After all that, I actually like StringTie a little more than I did before. Next up, a closer look at the paper and the code. Maybe that’s why we have such a hard time getting over the people and things that have hurt us. Bioinformatics was like a box of chocolates. You never know what you’re gonna get. <em>The Life and Times of Ah Fei</em></p>
+</div>
+  
+  <div class="credits">
+    <span>KaopuBear · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a></span>
+    <a href="https://newsletter.kaopubear.top/">Newsletter in Chinese</a>
+  </div>
+  
+  
+  
+  <aside class="more-essays" aria-label="More essays">
+    <div class="section-rule"><h2>More essays</h2></div>
+    <a href="/blog/en/one-project-two-talks/">One Project, Two Talks</a><a href="/blog/en/the-full-paper-can-wait/">New to a Field? I’d Skip the Main Text</a><a href="/blog/en/the-opposite-of-anxiety/">The Opposite of Anxiety Is Getting Specific</a><a href="/blog/en/should-i-do-a-phd/">Should I Do a PhD? A Reply to a Reader</a><a href="/blog/en/research-talk-checklist/">My Checklist for Giving a Research Talk</a><a href="/blog/en/ill-let-you-know/">I’ll Let You Know When There’s a Problem</a><a href="/blog/en/why-bother-writing/">Why Bother Writing?</a><a href="/blog/en/from-a-paper-to-mammaprint/">From a 2002 Nature Paper to 100 Million Yuan in Sales by 2022</a><a href="/blog/en/how-to-get-an-answer/">How to Get Someone to Answer Your Question</a><a href="/blog/en/six-years-of-grad-school/">Six Years of Grad School, Six Things I Learned About Growing Up</a><a href="/blog/en/turning-thirty/">Turning 30. It’s Life That Changes You, Not Your Birthday</a><a href="/blog/en/reading-a-conference-program/">What a Conference Program Told Me About Liquid Biopsies</a><a href="/blog/en/what-i-talk-about-when-i-talk-about-tools/">What I Talk About When I Talk About Tools</a><a href="/blog/en/a-million-views/">A Million Views on One Site. Three Things I May Have Gotten Right</a><a href="/blog/en/telling-a-story-in-a-research-talk/">You Can Tell a Good Story in a Research Talk, Too</a><a href="/blog/en/who-did-what/">How Do You Measure One Person’s Contribution to a Team Project?</a>
+  </aside>
+  
+</article>
+</main>
+<footer class="paper">
+  <div class="footer-top"><span>© KaopuBear</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</body>
+</html>
