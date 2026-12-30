@@ -28,6 +28,21 @@
     parent.append(el);
     return el;
   }
+  // Preserve the original text, inline links and single line breaks. A blank line
+  // separates paragraphs without using up a whole line of the collapsed preview.
+  function spaceParagraphs(body) {
+    for (const child of [...body.childNodes]) {
+      if (child.nodeType !== Node.TEXT_NODE) continue;
+      const parts = child.data.split(/(\r?\n(?:[ \t]*\r?\n)+)/);
+      if (parts.length === 1) continue;
+      const fragment = document.createDocumentFragment();
+      parts.forEach((part, i) => {
+        if (i % 2) add(fragment, "span", part, "note-gap");
+        else fragment.append(part);
+      });
+      child.replaceWith(fragment);
+    }
+  }
   function article(entry) {
     const card = document.createElement("article");
     card.className = "note";
@@ -48,6 +63,7 @@
         selection === null,
       );
     else if (entry.text) add(card, "p", entry.text, "note-body");
+    card.querySelectorAll(".note-body").forEach(spaceParagraphs);
     if (entry.url || entry.summary) {
       const ref = add(card, "div", "", "note-reference");
       if (entry.url) {

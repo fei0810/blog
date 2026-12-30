@@ -11,20 +11,54 @@
   --line: #cfd8e5;
   --wash: #f3f7fd;
   --reading-column: 748px;
-  --reading-size: 20.5px;
-  --reading-leading: 39px;
-  --reading-gap: 18px;
-  --body-face: "Heiti SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --heading-face: "Lantinghei SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --reading-size: 18px;
+  --reading-leading: 1.8;
+  --reading-gap: 16px;
+  --body-face: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --heading-face: var(--body-face);
   --date-face: ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (max-width: 640px) {
   :root {
     --reading-size: 17px;
-    --reading-leading: 31px;
-    --reading-gap: 15px;
+    --reading-leading: 1.75;
+    --reading-gap: 14px;
   }
 }
+/* Chinese headlines and mixed-script copy. Leave the English collection,
+   dates, code and mathematical notation on their own type settings. */
+html[lang="zh-CN"] :is(.summary h2, .summary p, .entry h1, .prose, .note-body, .row a, .layout article, .blurb) {
+  text-autospace: normal;
+}
+:is(.prose, .layout article) :is(code, pre, .katex) { text-autospace: no-autospace; }
+html[lang="zh-CN"] :is(.display-title, .listing-title, .heading h1) {
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+html[lang="zh-CN"] .frontispiece p {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+@media (max-width: 340px) {
+  html[lang="zh-CN"] .mast-inner nav a { font-size: 13px; }
+}
+html[lang="zh-CN"] .summary h2 {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 500;
+}
+html[lang="zh-CN"] .summary p { font-size: 16px; line-height: 1.7; }
+html[lang="zh-CN"] .entry h1 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 600;
+  text-wrap: balance;
+}
+html[lang="zh-CN"] .prose h2 { font-size: 1.32em; font-weight: 600; }
+html[lang="zh-CN"] .prose p { text-wrap: pretty; }
+
 .note-body {
   color: var(--copy);
   font: var(--reading-size)/var(--reading-leading) var(--body-face);
