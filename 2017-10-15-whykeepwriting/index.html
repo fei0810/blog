@@ -17,6 +17,13 @@
   <link rel="stylesheet" href="/blog/brand/reading.css">
   <link rel="stylesheet" href="/blog/site.min.0a4d60bbae2b65575ff3b68786b83933794285ea5122ccca286c597c689ae3ce.css">
   <link rel="stylesheet" href="/blog/language.min.ce5a21bc9cfd414133c193facce269fb2a031f5ae074bfd1c5098dedbf397ad5.css">
+  <style media="(max-width: 440px)">
+    .mast-inner { width: calc(100% - 32px); }
+    .mast-inner nav { flex: 1; max-width: 264px; }
+    html[lang="zh-CN"] .mast-inner nav a { flex: 1; min-width: 0; }
+    .mast-inner .language span { display: none; }
+    .mast-inner .language .compact { display: inline; }
+  </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳至正文</a>
@@ -26,6 +33,7 @@
     <nav aria-label="主导航">
       <a href="/blog/" aria-current="location">博客</a>
       <a href="/blog/notes/">随记</a>
+      <a href="/blog/books/">书</a>
       <a href="/blog/archives/">归档</a>
       <a href="/blog/search/">搜索</a>
       <a class="language" href="/blog/en/why-bother-writing/" lang="en" hreflang="en" aria-label="Read in English" title="Read in English"><span>English</span><span class="compact">EN</span></a>
